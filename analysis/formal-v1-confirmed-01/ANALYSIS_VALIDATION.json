@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "completed_at": "2026-11-17T04:10:12.054231+00:00",
+  "source_run": "formal-v1-confirmed-01",
+  "formal_source_integrity": {
+    "file_count": 2517,
+    "before_after_equal": true,
+    "snapshot_before_sha256": "191f5fa14e0e926e35bdf80a87f1448908cb70a1bca1bc57cd3efbe59144d682",
+    "snapshot_after_sha256": "191f5fa14e0e926e35bdf80a87f1448908cb70a1bca1bc57cd3efbe59144d682"
+  },
+  "accepted_audit_hashes_verified": true,
+  "source_per_seed_rows": 312,
+  "paired_rows": 78,
+  "numerical_check_maximum_absolute_errors": {
+    "accepted_independent_metrics": 0.0,
+    "per_seed_h": 0.0,
+    "per_seed_clean_drop": 0.0,
+    "rq2_condition_summary.csv": 2.842170943040401e-14,
+    "rq1_clean_results.csv": 1.4210854715202004e-14,
+    "formal_strength_table": 1.4210854715202004e-14,
+    "within_seed_three_levels": 1.4210854715202004e-14,
+    "within_seed_four_types": 1.4210854715202004e-14,
+    "rq2_corruption_type_summary.csv": 1.4210854715202004e-14,
+    "rq2_equal_weight_average_summary.csv": 8.702335715267317e-15,
+    "table_1_clean": 0.0,
+    "table_1_corrupted": 0.0,
+    "table_1_drop": 0.0,
+    "paired_same_seed_difference": 3.552713678800501e-15,
+    "paired_formal_copy": 3.552713678800501e-15,
+    "rq3_paired_condition_summary.csv": 1.7763568394002505e-15,
+    "paired_equal_weight_average": 1.7763568394002505e-15,
+    "figure_A_data": 7.105427357601002e-15,
+    "figure_B_clean": 7.105427357601002e-15,
+    "figure_B_drop": 0.0
+  },
+  "paired_descriptive_direction_counts": {
+    "dtd": {
+      "new_ece_10_negative_mean_conditions": 13,
+      "new_ece_10_positive_mean_conditions": 0,
+      "new_ece_10_mixed_seed_conditions": 9,
+      "new_nll_negative_mean_conditions": 13,
+      "new_nll_positive_mean_conditions": 0,
+      "new_nll_mixed_seed_conditions": 12,
+      "new_accuracy_negative_mean_conditions": 2,
+      "new_accuracy_positive_mean_conditions": 11,
+      "new_accuracy_mixed_seed_conditions": 12,
+      "h_negative_mean_conditions": 2,
+      "h_positive_mean_conditions": 11,
+      "h_mixed_seed_conditions": 13
+    },
+    "oxford_flowers": {
+      "new_ece_10_negative_mean_conditions": 12,
+      "new_ece_10_positive_mean_conditions": 1,
+      "new_ece_10_mixed_seed_conditions": 11,
+      "new_nll_negative_mean_conditions": 9,
+      "new_nll_positive_mean_conditions": 4,
+      "new_nll_mixed_seed_conditions": 13,
+      "new_accuracy_negative_mean_conditions": 1,
+      "new_accuracy_positive_mean_conditions": 12,
+      "new_accuracy_mixed_seed_conditions": 10,
+      "h_negative_mean_conditions": 0,
+      "h_positive_mean_conditions": 13,
+      "h_mixed_seed_conditions": 9
+    }
+  },
+  "severity_checks": {
+    "total_transitions": 192,
+    "within_corruption_nonincreasing": 128,
+    "clean_to_gamma_increases": 4,
+    "negative_drop_condition_rows": 4
+  },
+  "equal_weighting": "Within seed: 1/3 for each level, then 1/4 for each type. Across seeds: sample SD ddof=1.",
+  "ece_bin_direction_flips": 0,
+  "verified_image_assets": 26,
+  "figure_files": 34,
+  "figure_png_count": 14,
+  "figure_svg_count": 14,
+  "pdf_checks": [
+    {
+      "file": "figures/paper/figure_A_new_accuracy_curves.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT"
+      ],
+      "width_pt": 539.415425,
+      "height_pt": 328.550125
+    },
+    {
+      "file": "figures/paper/figure_B_clean_vs_drop.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT"
+      ],
+      "width_pt": 526.996875,
+      "height_pt": 244.527875
+    },
+    {
+      "file": "figures/paper/figure_C_paired_calibration.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT"
+      ],
+      "width_pt": 534.64525,
+      "height_pt": 342.168006654
+    },
+    {
+      "file": "figures/paper/figure_D_degradation_examples.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT"
+      ],
+      "width_pt": 542.826480344,
+      "height_pt": 329.2712605284
+    },
+    {
+      "file": "figures/paper/table_1_key_results.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT",
+        "/HIQOUK+Arial-BoldMT"
+      ],
+      "width_pt": 563.904,
+      "height_pt": 224.514
+    },
+    {
+      "file": "figures/paper/figure_S1_ece_binning_sensitivity.pdf",
+      "pages": 1,
+      "fonts": [
+        "/HIQOUK+ArialMT"
+      ],
+      "width_pt": 534.64525,
+      "height_pt": 342.168006654
+    }
+  ],
+  "report_links_checked": 118,
+  "visual_review_passed": true,
+  "visual_review_evidence": "VISUAL_REVIEW.json records the final rendered PDF images and PPT PNGs reviewed by the author."
+}

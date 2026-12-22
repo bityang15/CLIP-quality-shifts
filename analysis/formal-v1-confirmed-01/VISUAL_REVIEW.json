@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "reviewed_at": "2026-11-17T04:04:12.683225+00:00",
+  "reviewer": "Codex visual inspection",
+  "criteria": [
+    "Readable labels, units and legends",
+    "No clipped text or overlapping footnotes",
+    "All seed traces and sample SD are visible",
+    "Actual sample images and severity order are consistent"
+  ],
+  "paper_pdf_reviews": [
+    {
+      "pdf": "figures/paper/figure_A_new_accuracy_curves.pdf",
+      "pdf_sha256": "cd788416302d53a9e47c148fb44d013f09554dff1573c3bebfbc34699dc7bb17",
+      "rendered_png": "tmp/pdf_review/figure_A_new_accuracy_curves.png",
+      "rendered_png_sha256": "d6dc12094f45274309449d3856c51bd1b8dcaff2f23840ccc882172bff527c40"
+    },
+    {
+      "pdf": "figures/paper/figure_B_clean_vs_drop.pdf",
+      "pdf_sha256": "ae1a5660636edb50a9ff45b16bb09691159ed771278cc7bf6704cf157892881b",
+      "rendered_png": "tmp/pdf_review/figure_B_clean_vs_drop.png",
+      "rendered_png_sha256": "d718a6f9d057a027a07ecf05ee367fa2e215e845eaca84974b75cde6915333de"
+    },
+    {
+      "pdf": "figures/paper/figure_C_paired_calibration.pdf",
+      "pdf_sha256": "2beecf8a59892995d923b140ffac44bee59a8a509fbeecb905c24aba90c46fce",
+      "rendered_png": "tmp/pdf_review/figure_C_paired_calibration.png",
+      "rendered_png_sha256": "e1307fe85e8339917385f8d75971bc2b5d8b338ffade9a7f2219a52033052b7b"
+    },
+    {
+      "pdf": "figures/paper/figure_D_degradation_examples.pdf",
+      "pdf_sha256": "263ed33ea17de29e7c3e2ce018995966d9a0920c9af86d16e7d0feabe935bd4f",
+      "rendered_png": "tmp/pdf_review/figure_D_degradation_examples.png",
+      "rendered_png_sha256": "6a0c61c2cc50fa4004b60198d344944f2e9490fed6cf80289c8318061888e0f0"
+    },
+    {
+      "pdf": "figures/paper/figure_S1_ece_binning_sensitivity.pdf",
+      "pdf_sha256": "218bd70b449160bbe4849380881dd5ee9d069506490a9e1f736395a43e1bd1c4",
+      "rendered_png": "tmp/pdf_review/figure_S1_ece_binning_sensitivity.png",
+      "rendered_png_sha256": "9d20bb0a76a908468803453507e7eca1818fab64ba3237e0b485b421d1b1d087"
+    },
+    {
+      "pdf": "figures/paper/table_1_key_results.pdf",
+      "pdf_sha256": "9c621bcb182d7d7e1148611c17e55848531df918ec297251cb938a9390f5ec27",
+      "rendered_png": "tmp/pdf_review/table_1_key_results.png",
+      "rendered_png_sha256": "41371527ddb0cbfd868ec4672bcea23be6107831d38dc6d07277d35837826ad6"
+    }
+  ],
+  "ppt_reviews": [
+    {
+      "png": "figures/ppt/figure_A_dtd.png",
+      "png_sha256": "e0abbc4c0045296541a8f914d168ac9e75eb3ffee0487e1b49e2d23aed34f348"
+    },
+    {
+      "png": "figures/ppt/figure_A_oxford_flowers.png",
+      "png_sha256": "ec9d36c40dbbe8ae9ae2fb78bbabf40d6c612ad43b10e71642cd75c08b08071c"
+    },
+    {
+      "png": "figures/ppt/figure_B_clean_vs_drop.png",
+      "png_sha256": "7ca522d2c4f23cbc666f67d71b9a7363cc5e1d7f9d4216eb607f00d890bdab82"
+    },
+    {
+      "png": "figures/ppt/figure_C_dtd.png",
+      "png_sha256": "d4182a64477538d5080223081bf6dc393bc0770b7802760275e24b6d71480fea"
+    },
+    {
+      "png": "figures/ppt/figure_C_oxford_flowers.png",
+      "png_sha256": "40e72a29f505eb6db518f6fc23a9f3529434b52568a68493d2fe5d90a0f30091"
+    },
+    {
+      "png": "figures/ppt/figure_D_degradation_examples.png",
+      "png_sha256": "31fa8bc1bdba7dc4c3c55617f44f7e6d1668374a8c1867c73696bc45f48c202f"
+    },
+    {
+      "png": "figures/ppt/table_1_dtd.png",
+      "png_sha256": "8a7340d5495cca14b822d56369a916e4d4717954e567a8250fc1f90bc7df38a6"
+    },
+    {
+      "png": "figures/ppt/table_1_oxford_flowers.png",
+      "png_sha256": "447623f6849ccc01666f96dee3bd0c461daf5d93c5cd0b680840c7f7e71ab778"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "figure": "01_framework",
+  "canvas": [
+    1280,
+    682
+  ],
+  "language": "English labels with a Chinese caption in FINAL_RESULTS.md",
+  "purpose": "Trace three image states to paired semantic outcomes and a separate clean-referenced pixel evaluation.",
+  "sources": [
+    "course_eval/PROTOCOL_V1.md",
+    "analysis/extension-v1/enhancement/ENHANCEMENT_PROTOCOL_V1.md",
+    "execution/formal-v1-confirmed-01/audit/FORMAL_COMPLETION_REPORT.md",
+    "analysis/extension-v1/enhancement/runs/enhancement-v1-formal-20261124-01/RUN_RECORD.json"
+  ],
+  "layout_references": [
+    "research-figure framework.svg",
+    "iclr2024-28 (stage bands)",
+    "neurips2024-27 (separate routes)"
+  ],
+  "reading_order": [
+    "Crops and candidate sets",
+    "Three aligned image states",
+    "Frozen evaluation",
+    "Distinct aggregation units"
+  ],
+  "panels": {
+    "input": [
+      28,
+      116,
+      246,
+      308
+    ],
+    "variants": [
+      311,
+      95,
+      526,
+      338
+    ],
+    "models": [
+      882,
+      116,
+      370,
+      308
+    ],
+    "semantic": [
+      28,
+      475,
+      604,
+      158
+    ],
+    "quality": [
+      648,
+      475,
+      604,
+      158
+    ]
+  },
+  "nodes": [
+    "crop",
+    "clean",
+    "corrupted",
+    "enhanced",
+    "model",
+    "semantics",
+    "quality"
+  ],
+  "edges": [
+    "crop supplies clean",
+    "clean -> corrupted",
+    "corrupted -> enhanced for three types at L2 and L3",
+    "each state -> identical normalize + evaluation",
+    "saved logits -> semantic comparisons",
+    "clean/corrupted/enhanced RGB -> pixel comparisons"
+  ],
+  "assumptions": [
+    "Base/New use historical candidate classes",
+    "Zero-shot counted once",
+    "quality pooled over image conditions independently of model"
+  ],
+  "typography": {
+    "family": "Arial",
+    "title": 34,
+    "panel": 22,
+    "body": 17
+  },
+  "palette": {
+    "text": "#203244",
+    "noise": "#27689A",
+    "blur": "#B25623",
+    "gamma": "#197668",
+    "reference": "#667582"
+  },
+  "routes": "Top-to-bottom arrows between states. Independent branches merge on the right into the common encoder. Bottom panels name the consumed evidence.",
+  "legend": "Arrow = image path. The two lower panels state source and observation unit separately."
+}

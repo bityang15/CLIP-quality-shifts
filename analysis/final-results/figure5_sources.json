@@ -1,0 +1,74 @@
+[
+  {
+    "dataset": "dtd",
+    "image_id": "dtd/images/banded/banded_0060.jpg",
+    "group": "base",
+    "corruption": "gaussian_noise",
+    "level": 2,
+    "clean_sha256": "40c367030cbf136bbb4a8dd9fa3368d974efe049b4cd9026914f94ab13410c27",
+    "corrupted_sha256": "7a40afef8f89eefec996d14864f9bb045011ad7e678c46c3d949690cebf3a9e6",
+    "enhanced_sha256": "01ae0230475d0c658bed928e37dfadf32e79a724c08edfb9150bf28c7de46b18",
+    "delta_psnr_db": 1.6542045294434369,
+    "delta_ssim": 0.0709080382355429
+  },
+  {
+    "dataset": "dtd",
+    "image_id": "dtd/images/banded/banded_0060.jpg",
+    "group": "base",
+    "corruption": "gaussian_blur",
+    "level": 2,
+    "clean_sha256": "40c367030cbf136bbb4a8dd9fa3368d974efe049b4cd9026914f94ab13410c27",
+    "corrupted_sha256": "ad869bdc54bd35a012191af4a1eb50237a9a429e1d58b54c35e639b0d1876c2d",
+    "enhanced_sha256": "44a41735a33a732243e8cb3250a8784919026f0555f3a49fff5b78047ec8d54d",
+    "delta_psnr_db": 2.11122070751712,
+    "delta_ssim": 0.0942476735694686
+  },
+  {
+    "dataset": "dtd",
+    "image_id": "dtd/images/banded/banded_0060.jpg",
+    "group": "base",
+    "corruption": "gamma_darkening",
+    "level": 2,
+    "clean_sha256": "40c367030cbf136bbb4a8dd9fa3368d974efe049b4cd9026914f94ab13410c27",
+    "corrupted_sha256": "f5c22ede7f7e81eaa80766dfd2c64a2f7602c6dd7d2a91780dd015b2a273b7e3",
+    "enhanced_sha256": "81ac4d2612d5ed2954f44d37cf8d2011fe6bb022334b347049d9b778f3902c27",
+    "delta_psnr_db": -5.041420273980746,
+    "delta_ssim": -0.1767997770858766
+  },
+  {
+    "dataset": "oxford_flowers",
+    "image_id": "oxford_flowers/jpg/image_01030.jpg",
+    "group": "base",
+    "corruption": "gaussian_noise",
+    "level": 2,
+    "clean_sha256": "650a8aee730924a0ecc9972edc74724c3cd6286ebed0d63bb0f1b8cd35b4809f",
+    "corrupted_sha256": "5aedb684a8b24b6570a1a753150f687d3ba9126e185cd6015f6d4a1f92834719",
+    "enhanced_sha256": "70d58da8f536e741a665b0e321318411383f2b37d8cba9d7ae45862aa7b210c3",
+    "delta_psnr_db": 1.5720192836878262,
+    "delta_ssim": 0.0481096078142258
+  },
+  {
+    "dataset": "oxford_flowers",
+    "image_id": "oxford_flowers/jpg/image_01030.jpg",
+    "group": "base",
+    "corruption": "gaussian_blur",
+    "level": 2,
+    "clean_sha256": "650a8aee730924a0ecc9972edc74724c3cd6286ebed0d63bb0f1b8cd35b4809f",
+    "corrupted_sha256": "40431b12930ee6a930440a190b68fdcdcda7195d4860df661ced80e1377f973b",
+    "enhanced_sha256": "3a3169d8e21c3a0fc87f1290a8526de2ca535a30aa669e60396f15adfa384278",
+    "delta_psnr_db": 1.9619543330847515,
+    "delta_ssim": 0.060241108626536
+  },
+  {
+    "dataset": "oxford_flowers",
+    "image_id": "oxford_flowers/jpg/image_01030.jpg",
+    "group": "base",
+    "corruption": "gamma_darkening",
+    "level": 2,
+    "clean_sha256": "650a8aee730924a0ecc9972edc74724c3cd6286ebed0d63bb0f1b8cd35b4809f",
+    "corrupted_sha256": "b172035b8dccc5b74a75eddbadfe21d1bc1b84b7ca02ef43ae5195ea2001d302",
+    "enhanced_sha256": "a6a4f737d68301b3e9911c41848890f0d60a08e86ce365ca6d7e19bdfc9cda82",
+    "delta_psnr_db": 2.35299525796443,
+    "delta_ssim": 0.1150456688950686
+  }
+]

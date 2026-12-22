@@ -1,0 +1,58 @@
+{
+  "source_run": "formal-v1-confirmed-01",
+  "source_summary_rows": 104,
+  "source_per_seed_rows": 312,
+  "source_paired_rows": 78,
+  "maximum_summary_recalculation_error": 2.842170943040401e-14,
+  "aggregation": "Within each seed, average three levels per type, then average four types with weight 1/4. Summarize seeds with ddof=1.",
+  "sign_and_ranking_numerical_zero_tolerance_pp": 1e-10,
+  "descriptive_seed_count": 3,
+  "uncertainty": "Sample standard deviation across the three seed-level results",
+  "zero_shot": "The frozen zero-shot model is evaluated under the three protocol seed labels; repeated values do not constitute independently trained models.",
+  "tests": "Descriptive comparisons only",
+  "increasing_severity_transitions": [
+    {
+      "dataset": "dtd",
+      "method": "tcpt",
+      "corruption": "gamma_darkening",
+      "metric": "h",
+      "from_level": 0,
+      "to_level": 1,
+      "difference_pp": 0.07637124095097647,
+      "direction": "increase"
+    },
+    {
+      "dataset": "dtd",
+      "method": "promptsrc",
+      "corruption": "gamma_darkening",
+      "metric": "new_accuracy",
+      "from_level": 0,
+      "to_level": 1,
+      "difference_pp": 0.644122383252828,
+      "direction": "increase"
+    },
+    {
+      "dataset": "dtd",
+      "method": "promptsrc",
+      "corruption": "gamma_darkening",
+      "metric": "h",
+      "from_level": 0,
+      "to_level": 1,
+      "difference_pp": 0.3459093968968574,
+      "direction": "increase"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "method": "clip",
+      "corruption": "gamma_darkening",
+      "metric": "h",
+      "from_level": 0,
+      "to_level": 1,
+      "difference_pp": 0.0060014365091518584,
+      "direction": "increase"
+    }
+  ],
+  "negative_drop_condition_count": 4,
+  "ece_seed_bin_sign_changes": 0,
+  "ece_mean_bin_sign_changes": 0
+}

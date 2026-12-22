@@ -1,0 +1,138 @@
+{
+  "checked_on": "2026-11-17",
+  "source_policy": "Original papers, publisher proceedings, author preprints and author dataset pages",
+  "records": [
+    {
+      "id": 1,
+      "short_name": "CLIP",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "authors": ["Alec Radford", "Jong Wook Kim", "Chris Hallacy", "Aditya Ramesh", "Gabriel Goh", "Sandhini Agarwal", "Girish Sastry", "Amanda Askell", "Pamela Mishkin", "Jack Clark", "Gretchen Krueger", "Ilya Sutskever"],
+      "year": 2021,
+      "venue": "ICML, PMLR 139",
+      "pages": "8748-8763",
+      "source_url": "https://proceedings.mlr.press/v139/radford21a.html",
+      "verified_from": "PMLR paper page and its BibTeX",
+      "supports": "Image-text alignment and zero-shot classification background"
+    },
+    {
+      "id": 2,
+      "short_name": "CoOp",
+      "title": "Learning to Prompt for Vision-Language Models",
+      "authors": ["Kaiyang Zhou", "Jingkang Yang", "Chen Change Loy", "Ziwei Liu"],
+      "year": 2022,
+      "venue": "International Journal of Computer Vision, 130",
+      "pages": "2337-2348",
+      "doi": "10.1007/s11263-022-01653-1",
+      "source_url": "https://link.springer.com/article/10.1007/s11263-022-01653-1",
+      "verified_from": "Springer version-of-record page, publication date 2022-07-31",
+      "supports": "Continuous learnable text context with frozen pretrained parameters"
+    },
+    {
+      "id": 3,
+      "short_name": "CoCoOp",
+      "title": "Conditional Prompt Learning for Vision-Language Models",
+      "authors": ["Kaiyang Zhou", "Jingkang Yang", "Chen Change Loy", "Ziwei Liu"],
+      "year": 2022,
+      "venue": "CVPR",
+      "pages": "16816-16825",
+      "source_url": "https://arxiv.org/abs/2203.05557",
+      "publisher_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhou_Conditional_Prompt_Learning_for_Vision-Language_Models_CVPR_2022_paper.html",
+      "verified_from": "Author arXiv abstract and indexed CVF publisher BibTeX",
+      "supports": "Input-conditional prompts and base-to-new generalization motivation"
+    },
+    {
+      "id": 4,
+      "short_name": "MaPLe",
+      "title": "MaPLe: Multi-Modal Prompt Learning",
+      "authors": ["Muhammad Uzair Khattak", "Hanoona Rasheed", "Muhammad Maaz", "Salman Khan", "Fahad Shahbaz Khan"],
+      "year": 2023,
+      "venue": "CVPR",
+      "pages": "19113-19122",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Khattak_MaPLe_Multi-Modal_Prompt_Learning_CVPR_2023_paper.html",
+      "verified_from": "Indexed CVF publisher entry and its complete BibTeX",
+      "supports": "Prompt learning in both vision and language branches"
+    },
+    {
+      "id": 5,
+      "short_name": "PromptSRC",
+      "title": "Self-regulating Prompts: Foundational Model Adaptation without Forgetting",
+      "authors": ["Muhammad Uzair Khattak", "Syed Talal Wasim", "Muzammal Naseer", "Salman Khan", "Ming-Hsuan Yang", "Fahad Shahbaz Khan"],
+      "year": 2023,
+      "venue": "ICCV",
+      "pages": "15190-15200",
+      "source_url": "https://openaccess.thecvf.com/content/ICCV2023/html/Khattak_Self-regulating_Prompts_Foundational_Model_Adaptation_without_Forgetting_ICCV_2023_paper.html",
+      "verified_from": "Indexed CVF publisher entry and its complete BibTeX",
+      "supports": "Self-regularization of prompt learning and retention of pretrained knowledge"
+    },
+    {
+      "id": 6,
+      "short_name": "TCPT",
+      "title": "Towards Calibrating Prompt Tuning of Vision-Language Models",
+      "authors": ["Ashshak Sharifdeen", "Fahad Shamshad", "Muhammad Akhtar Munir", "Abhishek Basu", "Mohamed Insaf Ismithdeen", "Jeyapriyan Jeyamohan", "Chathurika Sewwandi Silva", "Karthik Nandakumar", "Muhammad Haris Khan"],
+      "year": 2026,
+      "venue": "CVPR",
+      "pages": null,
+      "arxiv": "2602.19024v1",
+      "source_url": "https://arxiv.org/abs/2602.19024",
+      "verified_from": "Author arXiv record explicitly states Accepted to CVPR 2026 and matches the frozen TCPT repository citation",
+      "supports": "Training-time calibration regularizers on logit margins and text embedding moments",
+      "optional_metadata": "Conference page range omitted in this draft"
+    },
+    {
+      "id": 7,
+      "short_name": "DTD",
+      "title": "Describing Textures in the Wild",
+      "authors": ["Mircea Cimpoi", "Subhransu Maji", "Iasonas Kokkinos", "Sammy Mohamed", "Andrea Vedaldi"],
+      "year": 2014,
+      "venue": "CVPR",
+      "pages": "3606-3613",
+      "source_url": "https://openaccess.thecvf.com/content_cvpr_2014/html/Cimpoi_Describing_Textures_in_2014_CVPR_paper.html",
+      "author_url": "https://www.robots.ox.ac.uk/~vgg/publications/2014/Cimpoi14/",
+      "verified_from": "Indexed CVF entry and Oxford author publication page",
+      "supports": "Dataset provenance"
+    },
+    {
+      "id": 8,
+      "short_name": "Flowers102",
+      "title": "Automated Flower Classification over a Large Number of Classes",
+      "authors": ["Maria-Elena Nilsback", "Andrew Zisserman"],
+      "year": 2008,
+      "venue": "Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)",
+      "pages": null,
+      "source_url": "https://www.robots.ox.ac.uk/~vgg/publications/2008/Nilsback08/",
+      "dataset_url": "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/index.html",
+      "verified_from": "Oxford author publication BibTeX and official 102-category dataset page",
+      "supports": "Dataset provenance and official Flowers102 identity",
+      "optional_metadata": "Conference page range omitted in this draft"
+    },
+    {
+      "id": 9,
+      "short_name": "ImageNet-C",
+      "title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+      "authors": ["Dan Hendrycks", "Thomas Dietterich"],
+      "year": 2019,
+      "venue": "ICLR",
+      "pages": null,
+      "source_url": "https://arxiv.org/abs/1903.12261",
+      "verified_from": "Author arXiv record states ICLR 2019 camera-ready and supersedes arXiv 1807.01697",
+      "supports": "Common-corruption evaluation background and protocol intensity reference for Noise/Blur"
+    },
+    {
+      "id": 10,
+      "short_name": "Calibration / ECE",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": ["Chuan Guo", "Geoff Pleiss", "Yu Sun", "Kilian Q. Weinberger"],
+      "year": 2017,
+      "venue": "ICML, PMLR 70",
+      "pages": "1321-1330",
+      "source_url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "verified_from": "PMLR paper page and its BibTeX",
+      "supports": "Confidence calibration and ECE background, with bin count set by the project protocol"
+    }
+  ],
+  "access_notes": [
+    "Some direct CVF HTML/PDF requests returned HTTP 403. Publisher metadata were checked through indexed CVF entries, with author arXiv records or author publication pages used where available.",
+    "OpenReview required browser verification. The ImageNet-C citation uses the author camera-ready arXiv record.",
+    "Optional page ranges for TCPT and Flowers102 are omitted instead of being inferred."
+  ]
+}

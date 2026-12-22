@@ -1,0 +1,743 @@
+{
+  "passed": true,
+  "source_run": "formal-v1-confirmed-01",
+  "checked_images": 26,
+  "selected_samples": "First Base test image in the formal clip/seed1 export for each dataset",
+  "source": "Bit-exact post-Resize/CenterCrop RGB restored from a lossless carrier, validated against formal metadata",
+  "operations": "Frozen V1.0 corruptions on RGB uint8, before ToTensor/Normalize",
+  "software": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pillow": "10.4.0",
+    "jpeg": "8.0",
+    "libjpeg_turbo": "3.0.3"
+  },
+  "corruption_source_sha256": "c86bdd7a73853375668c1dcbf23c19cff5369a97eb4dc4b47d959b3813884954",
+  "checks": [
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "clean",
+      "level": 0,
+      "parameters": {},
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/clean_L0/metadata.json",
+      "formal_metadata_sha256": "d4aa2fe8964bc6d47635dec15c7fc509573d9d8c938d881f5de44cc37303318d",
+      "formal_predictions_sha256": "4c5538ac268d940f705f4aa299c22c69e5489234a4423ac01e2fb41e162fd3b1",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "40c367030cbf136bbb4a8dd9fa3368d974efe049b4cd9026914f94ab13410c27",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_clean_L0.png",
+      "asset_file_sha256": "b12ceb9948a5f0be81497d9d274f0a7f417e60233776e62dc035444b36291fc1"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_noise",
+      "level": 1,
+      "parameters": {
+        "std": 0.08,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_noise_L1/metadata.json",
+      "formal_metadata_sha256": "f17f52871be9ffd59816f7a1cbf55901cff8817cb88dbf28cbbfe8a3a537afb3",
+      "formal_predictions_sha256": "b7057fc190ebcf54641b07de9a1f4026399151fd6f424d6fcaf953c92f9eaa01",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "04ea429a2b803e710b100b57566db1e74f1e7275cd7328f8f5282c60dc3a4c79",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_noise_L1.png",
+      "asset_file_sha256": "953e0c920b1db50aa4d53669417a1f9b9bee31707b46cfde4e68339b868c9cd4"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_noise",
+      "level": 2,
+      "parameters": {
+        "std": 0.18,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_noise_L2/metadata.json",
+      "formal_metadata_sha256": "221f38369df46d6c3fdc4953bc4f849104fa18e84099f4e1d8d1a56c59ae2203",
+      "formal_predictions_sha256": "c1c007971d6600fa72ac4ea9c514ae738651cd6cd1ef9963b0db176b29a1eca0",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "7a40afef8f89eefec996d14864f9bb045011ad7e678c46c3d949690cebf3a9e6",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_noise_L2.png",
+      "asset_file_sha256": "d742f252251a73aff511eddf3183baa7c8a0f5e38f9fb65d26cd00dfa3ce47d4"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_noise",
+      "level": 3,
+      "parameters": {
+        "std": 0.38,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_noise_L3/metadata.json",
+      "formal_metadata_sha256": "5233b60da247d6c3bb139ef205e6a5607b717e806c8ab09adf1b87e9c7cfa331",
+      "formal_predictions_sha256": "a5b239e3ce6829bc38808aecf693d7c798b3047d0adbadf86119efa79f408f4a",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "75f13e45e23bcbc7916a285da704c6704ed973e19626577e0db3a770e6204a72",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_noise_L3.png",
+      "asset_file_sha256": "2eb0c5589318e226b3bc012f3d0930ca59f3f9509785b90e1ffd674000b2b406"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_blur",
+      "level": 1,
+      "parameters": {
+        "sigma": [
+          1,
+          1,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_blur_L1/metadata.json",
+      "formal_metadata_sha256": "178a12d40c544953e8040f188d3209fa58ac73cb7ac3a91a883692a16b208f77",
+      "formal_predictions_sha256": "6eafc002f37c9180d80fb2bfc3cdab2eb29882b9e756c0ed7c90a0c041002093",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "059c232ae49ab99acc9ebdd1949f990dcda8f02da893428aac0bcdeea8889216",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_blur_L1.png",
+      "asset_file_sha256": "e3609bc9432f56e4160ea1c296a8acce069b99493cad9de11d6cdf8f215d9263"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_blur",
+      "level": 2,
+      "parameters": {
+        "sigma": [
+          3,
+          3,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_blur_L2/metadata.json",
+      "formal_metadata_sha256": "4582effde4487aef06c654a06475490eb994618be2842da2ac6dcf548ae0dd4d",
+      "formal_predictions_sha256": "7e9825e3ab9f209d47753642fe45f63ca4df500b92ca3baa6d11c7f242c9ecde",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "ad869bdc54bd35a012191af4a1eb50237a9a429e1d58b54c35e639b0d1876c2d",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_blur_L2.png",
+      "asset_file_sha256": "d63631e178cef675eddb4151aef88d15b29a314baa01e74c18c872b790c70cec"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gaussian_blur",
+      "level": 3,
+      "parameters": {
+        "sigma": [
+          6,
+          6,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gaussian_blur_L3/metadata.json",
+      "formal_metadata_sha256": "8240ed9528d2579a53adf43456525a32d20f1f993e4c5be80d0bf68ca9b60214",
+      "formal_predictions_sha256": "d99c0e81a55e878c5ec050394ad17583f2c3ebc16f46c48b4736bf37121b3a08",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "991c75581f3b6ba8de935c3a171fbc4e92757b025c8b3b21a143605d09917e86",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gaussian_blur_L3.png",
+      "asset_file_sha256": "14033c46cbcb1c9234508def122d32712cb6f92e23e7306408944d3040f2ad26"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gamma_darkening",
+      "level": 1,
+      "parameters": {
+        "gamma": 1.3
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gamma_darkening_L1/metadata.json",
+      "formal_metadata_sha256": "db0751be1ce0fd10938380fed4b83deadc075057abb7453a5166a5217d244cc3",
+      "formal_predictions_sha256": "9787a39a533b9b4a42405eb437b2b2d78ef0d163de4a5ed2e1ef914c589fd8c8",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "c21766355158578088d0769527191da2cd4b70ade9113a0fb218a44bb8a3ccb2",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gamma_darkening_L1.png",
+      "asset_file_sha256": "374aaf94e5f0383c0bb908863ff4325d8d6a714d8f7bcaf1ba0526a7ecde659f"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gamma_darkening",
+      "level": 2,
+      "parameters": {
+        "gamma": 1.8
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gamma_darkening_L2/metadata.json",
+      "formal_metadata_sha256": "61dfbcfeb87b5297a169ca84a242a7224b10660c88b715cca6697698e86104d9",
+      "formal_predictions_sha256": "37686e5d9372434f2e3f182e7957dc16162402020461733758f025c23be77231",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "f5c22ede7f7e81eaa80766dfd2c64a2f7602c6dd7d2a91780dd015b2a273b7e3",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gamma_darkening_L2.png",
+      "asset_file_sha256": "7047998293f00e6d51c7d513a6bd5714a36ba3e810829895654b39470e7fc43e"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "gamma_darkening",
+      "level": 3,
+      "parameters": {
+        "gamma": 2.5
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/gamma_darkening_L3/metadata.json",
+      "formal_metadata_sha256": "fd97730ca76c91af4fdeac988d4f867d319f05bc25ec789d2098d035d6171e6b",
+      "formal_predictions_sha256": "daf4222db34e4a7155598dbc81848c759efd25e947eb834b06881383f2de5842",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "5c706cff97bfee7d75df50d0ae12575b56b5c1fa0d875b7bb50977c6e34c8658",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_gamma_darkening_L3.png",
+      "asset_file_sha256": "23bac287305620cd3b782ef2c7b2f265dcf7e8ae6526f580478ad05b2282ea6b"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "jpeg_compression",
+      "level": 1,
+      "parameters": {
+        "quality": 70,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/jpeg_compression_L1/metadata.json",
+      "formal_metadata_sha256": "9bdb6121d6707dfadfb64cc3d09a9eea62b0cd5260f1ee372db1082d64254f1c",
+      "formal_predictions_sha256": "36c2edf3c9429de9168b8e129596f85ae786ff937533954d7aabb3da6492fb42",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "c015aede1d6c608f3a2549a13189281036f170fb6b2c143f4ecc8b6b1df8408c",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_jpeg_compression_L1.png",
+      "asset_file_sha256": "19cc2f2ea9ef72eff4be9adfcfe5c19fd25b923e2f31dd896a86394971e13475"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "jpeg_compression",
+      "level": 2,
+      "parameters": {
+        "quality": 40,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/jpeg_compression_L2/metadata.json",
+      "formal_metadata_sha256": "253179ed367dc0d190c957c5f28c715092206f568f82a875af7cea9f5bdbcaad",
+      "formal_predictions_sha256": "9d3cc13b3336899841c82666c0ad89e9f7f7ac61b0d1180b486851d8f22c2715",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "17baa1a1e1166044c57c34f4fb6ec172d93e623575e448fadaf386897df41bb3",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_jpeg_compression_L2.png",
+      "asset_file_sha256": "048f24657774063da0e4100278125fcecbcd6bf9fbacc2268902ce64ac7d73b0"
+    },
+    {
+      "dataset": "dtd",
+      "classname": "banded",
+      "image_id": "dtd/images/banded/banded_0060.jpg",
+      "corruption": "jpeg_compression",
+      "level": 3,
+      "parameters": {
+        "quality": 15,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/dtd/clip/seed1/base/jpeg_compression_L3/metadata.json",
+      "formal_metadata_sha256": "4030d884ebda585cbd1220324704c3264b627e212f46abd6dbc5efd441e0dce5",
+      "formal_predictions_sha256": "430db56207010b8acbcc9798ab8b036e28b21dd8326d7f9ecffe75c4df515e02",
+      "formal_source_sha256": "309077ac974b61695b3eab867237cadc2143157c1fb31185fbbadbc74f993642",
+      "formal_rgb_uint8_sha256": "921bd0c931d6bf035d7e406636e898713bfcf69b6bb531512d210772546a970a",
+      "carrier_path": "env/grid-preview/dtd_sample1.png",
+      "carrier_sha256": "83d49dafed86b05800a3da462df5175b5f0d468d6fdaa7fad42cac597fc5a7fd",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/dtd_jpeg_compression_L3.png",
+      "asset_file_sha256": "901cba09f76940e123135c801d22ba7447f3b871ee55d27bf42ebb747ce9a1f4"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "clean",
+      "level": 0,
+      "parameters": {},
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/clean_L0/metadata.json",
+      "formal_metadata_sha256": "68a17682722f53eb2c80a946645276bd31bf7df34652a4521783e4f3e65eb632",
+      "formal_predictions_sha256": "d2372523f27986dbef59ceb2e39b8eb1cdb63ed2d93f59094000c1f287ef17c4",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "650a8aee730924a0ecc9972edc74724c3cd6286ebed0d63bb0f1b8cd35b4809f",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_clean_L0.png",
+      "asset_file_sha256": "2b4f11aa41eb37d4fd3334a6c19f1d8d2669f6f28325705a9d8a868afb9de8c6"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_noise",
+      "level": 1,
+      "parameters": {
+        "std": 0.08,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_noise_L1/metadata.json",
+      "formal_metadata_sha256": "30294ae2c268a58e776264520ce332e44cfab5c9b8a883be31fb8a1a9c5e8cf5",
+      "formal_predictions_sha256": "ad8f632cdc8cbd5ccdb6a4230655404262a573c64bd1eb77e30cde7efed72b70",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "540e47b5c8e55b5bd513aaf5eeb1aa42119b08cdb16c03a6484ef641d1226b1d",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_noise_L1.png",
+      "asset_file_sha256": "b272a5e439f73ed04638f1a901b56ee8101f3cbe1967127470d75613c7c6c2f6"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_noise",
+      "level": 2,
+      "parameters": {
+        "std": 0.18,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_noise_L2/metadata.json",
+      "formal_metadata_sha256": "4286bea2e48c4d52aacf86985723ba0c62834f165f6c1e849f1c91f0409717f0",
+      "formal_predictions_sha256": "59a8af471d943113b0a45e457a95f6353c92ffc8097df244750816692dbfd70b",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "5aedb684a8b24b6570a1a753150f687d3ba9126e185cd6015f6d4a1f92834719",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_noise_L2.png",
+      "asset_file_sha256": "4f6e079b45f1f7ff71862dc965a5ead6fb665753a120a3947ebccf83c68744e3"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_noise",
+      "level": 3,
+      "parameters": {
+        "std": 0.38,
+        "mean": 0.0,
+        "rng": "PCG64",
+        "shared_standard_normal_across_levels": true
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_noise_L3/metadata.json",
+      "formal_metadata_sha256": "23c6bfa4bb9135ab0dabdee80e64d152ebba3fe3fe3504e8ac258ed8d05d0528",
+      "formal_predictions_sha256": "10bf103817b4d998f0138f05ba8b773425e60e843045c7114d29eebbea835e7a",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "3572b5e64977d1ce78b28708f0b0e6d22404f94595d2b723661075a4ea9adb38",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_noise_L3.png",
+      "asset_file_sha256": "490eb1d57752574ced6646498ebb1c556a25f58851ca1b2838fdceafc31157ba"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_blur",
+      "level": 1,
+      "parameters": {
+        "sigma": [
+          1,
+          1,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_blur_L1/metadata.json",
+      "formal_metadata_sha256": "2b2b8bd44f75dfba3f7f57fa7bcf2c4f367537bb2d6283e0a85c831e9799c884",
+      "formal_predictions_sha256": "0815d6137d074daea11c04e845e58096366f295d1bd479cfc6fbc9849aa5cdfe",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "aab915742504c57fa94fdd112934c621db8d31749cd7c9137be05e045932df22",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_blur_L1.png",
+      "asset_file_sha256": "5b087dbcbb791b6e0b4d909507882c880cba101b39ce7db55b19d8df0fe5c455"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_blur",
+      "level": 2,
+      "parameters": {
+        "sigma": [
+          3,
+          3,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_blur_L2/metadata.json",
+      "formal_metadata_sha256": "81f8d308b0f4016fd12d02114ef70f82e6bc9bed5a4adf1a87c8d2cfbc823841",
+      "formal_predictions_sha256": "713d9fe2075ce67896270f5ef5d6caecbca76e6087f5b300ad4441c861fe8f9c",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "40431b12930ee6a930440a190b68fdcdcda7195d4860df661ced80e1377f973b",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_blur_L2.png",
+      "asset_file_sha256": "756421384facd94f2df7a2b99666c9378aacb777886129b53224be2f9162a426"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gaussian_blur",
+      "level": 3,
+      "parameters": {
+        "sigma": [
+          6,
+          6,
+          0
+        ],
+        "mode": "reflect",
+        "truncate": 4.0
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gaussian_blur_L3/metadata.json",
+      "formal_metadata_sha256": "17c7092a6405bae11246b1d95d2bf3560091bbd32e0e2b5f280a59f9fa3cd00d",
+      "formal_predictions_sha256": "f73c0846a368c4bdbd0567d9e84ffa056fae7bb55205fb569ddc00a68e8b303d",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "13495b4f355f23bb74e8da93969d93387435177fbf44c468af60c66802a2e4a9",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gaussian_blur_L3.png",
+      "asset_file_sha256": "e6f3bd5c33c7b06b86f57ea6b1b582f5b71cea4b8c8f0de21a8064d6be84fc16"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gamma_darkening",
+      "level": 1,
+      "parameters": {
+        "gamma": 1.3
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gamma_darkening_L1/metadata.json",
+      "formal_metadata_sha256": "ab0e95ef9db7178037fbcab23f3296c7ab169662792b8689b11f923b2ac3bc73",
+      "formal_predictions_sha256": "9e2331f59ce278b797c3fa8ef33fbc126c2b86a44fd207e529164a98f6b339f7",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "b12e681a2321cfc7cdfd1db6a3f8bdc3bd4279c6c4831048953286a3144986d5",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gamma_darkening_L1.png",
+      "asset_file_sha256": "a202e6c1ec27d1b1e2b54d789b3ca72c1654aeb6f4420645eed361ec0bf6fbd3"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gamma_darkening",
+      "level": 2,
+      "parameters": {
+        "gamma": 1.8
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gamma_darkening_L2/metadata.json",
+      "formal_metadata_sha256": "e54886404ea5abd4d9bea906092779222a168ae40e144ac79814fb97db472c91",
+      "formal_predictions_sha256": "cdced015179aedcaf1832846fb2fdb732e4057e1bca616481753294a279a492d",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "b172035b8dccc5b74a75eddbadfe21d1bc1b84b7ca02ef43ae5195ea2001d302",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gamma_darkening_L2.png",
+      "asset_file_sha256": "697becce8380aad411581960f164f2eac82fe55816ce78ca0d34f16e3ea8fa09"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "gamma_darkening",
+      "level": 3,
+      "parameters": {
+        "gamma": 2.5
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/gamma_darkening_L3/metadata.json",
+      "formal_metadata_sha256": "52dc0e5b7611af0856f7d9d6f4f632a6ee3228599c32f7111014086381432e63",
+      "formal_predictions_sha256": "d71d600c3a56bda35761898bc73a071dce849ece799e0984a4a7ed1e014228bf",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "00d0cb46e63c83eb4645cebff01bb6113c1bbc3cb27c0091462c2b41ff70ac32",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_gamma_darkening_L3.png",
+      "asset_file_sha256": "ec500320ae28f230247b54f18fa980045f4f07e63a7a2b504ceb969ea882aa96"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "jpeg_compression",
+      "level": 1,
+      "parameters": {
+        "quality": 70,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/jpeg_compression_L1/metadata.json",
+      "formal_metadata_sha256": "74fe91ab328328395203fc59a08ed773cc12aad2dcb6c7ce02500fc7a2455db2",
+      "formal_predictions_sha256": "c5094bb773170d772f9f879e7bbef9a2a24ea5bf57232cd26c8a1e35c75aecfb",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "898158b6e665f985687d9a0d4a87923da660d592c6fbaf519e1b9f020c1a4314",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_jpeg_compression_L1.png",
+      "asset_file_sha256": "a05dfe4024dfe13c406bd221b019f81c67dbea8ac591d78f27d181900499ea39"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "jpeg_compression",
+      "level": 2,
+      "parameters": {
+        "quality": 40,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/jpeg_compression_L2/metadata.json",
+      "formal_metadata_sha256": "c8f0c83cd798df932093ea75fbfdadc3ccc546240f9cea117c280e5d61886d0e",
+      "formal_predictions_sha256": "c890e152171254c11fee21a03191307a819518e38018bba54d3ddca5b124c95f",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "cc153a09677c179c39469ea1d486dd681b56493eb27b9a1c94e4a1a8d0659c68",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_jpeg_compression_L2.png",
+      "asset_file_sha256": "8be752a3c9712fab3d664bbfee978aeb4f90532fc481ecdd86418a128657878f"
+    },
+    {
+      "dataset": "oxford_flowers",
+      "classname": "wallflower",
+      "image_id": "oxford_flowers/jpg/image_01030.jpg",
+      "corruption": "jpeg_compression",
+      "level": 3,
+      "parameters": {
+        "quality": 15,
+        "subsampling": 2,
+        "optimize": false,
+        "progressive": false,
+        "round_trips": 1
+      },
+      "formal_metadata_path": "outputs/course_robustness_v1/formal-v1-confirmed-01/predictions/oxford_flowers/clip/seed1/base/jpeg_compression_L3/metadata.json",
+      "formal_metadata_sha256": "31e6cead1460cbd24ec57d6b9f55c121ddd0addc250e0b01666031819866b692",
+      "formal_predictions_sha256": "ec881867d98811a6d075f5ba38c2bdd19c92a27fa2a15bbf8399d5c42ad85052",
+      "formal_source_sha256": "c9d260c10e8bf01dddef35ab02ed19dd6dbb25fcab9e5b4c1291f5c45ae84038",
+      "formal_rgb_uint8_sha256": "a7e9f2a372b5876830a3d1e63f3502dbb4c5e4acb8b5dd67ea73bcb8451c7cec",
+      "carrier_path": "env/grid-preview/oxford_flowers_sample1.png",
+      "carrier_sha256": "cfe5293a9f4df54f4b3476aba250ad1b3818b5c1de0f6b6ad62fab30d2c26e7d",
+      "recovered_clean_crop_box": [
+        0,
+        70,
+        224,
+        294
+      ],
+      "asset": "assets/oxford_flowers_jpeg_compression_L3.png",
+      "asset_file_sha256": "667bb63153b2061315cf1bc828c88d0782c0df46b72679112590248dc592717a"
+    }
+  ]
+}

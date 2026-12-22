@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-17T06:39:38.386547+00:00",
+  "stage": "draft_v1",
+  "draft_sha256": "c669118e15816e23a9aba032e955c24ccb42fe80db1639a44c6b03c702316c17",
+  "source_run": "formal-v1-confirmed-01",
+  "word_count": {
+    "draft_sha256": "c669118e15816e23a9aba032e955c24ccb42fe80db1639a44c6b03c702316c17",
+    "rule": "Remove Markdown control syntax, image declarations and link targets. Count each visible non-whitespace Unicode character, including Latin letters, digits, punctuation and numeric citations, as one.",
+    "primary_scope": "Sections 1-4, including section headings and all three figure/table captions.",
+    "excluded": "Reference list, image declarations and text embedded inside figures/tables.",
+    "limit": 2000,
+    "body_with_captions": 1740,
+    "body_without_captions": 1550,
+    "captions": 190,
+    "title_abstract_keywords": 184,
+    "title_abstract_keywords_body_captions": 1924,
+    "body_cjk_characters": 615,
+    "references_nonwhitespace_visible_characters": 1120,
+    "sections": [
+      {
+        "section": "1 引言",
+        "nonwhitespace_visible_characters": 148
+      },
+      {
+        "section": "2 实验设置",
+        "nonwhitespace_visible_characters": 454
+      },
+      {
+        "section": "3 结果",
+        "nonwhitespace_visible_characters": 3
+      },
+      {
+        "section": "3.1 RQ1 类别泛化",
+        "nonwhitespace_visible_characters": 218
+      },
+      {
+        "section": "3.2 RQ2 退化鲁棒性",
+        "nonwhitespace_visible_characters": 351
+      },
+      {
+        "section": "3.3 RQ3 置信度校准",
+        "nonwhitespace_visible_characters": 427
+      },
+      {
+        "section": "4 讨论与结论",
+        "nonwhitespace_visible_characters": 139
+      }
+    ],
+    "within_limit": true,
+    "all_narrative_text_within_limit": true
+  },
+  "selected_tables": 1,
+  "selected_result_figures": 2,
+  "bibliography_records_checked": 10,
+  "manuscript_scalar_checks": 35,
+  "local_links_checked": 26,
+  "pdf_checks": [
+    {
+      "file": "figures/figure_1_new_accuracy.pdf",
+      "width_mm": 169.99999999999028,
+      "height_mm": 128.27,
+      "minimum_font_pt": 8.0,
+      "embedded_truetype_fonts": true,
+      "reviewed_render": "qa/figure_1_new_accuracy.png",
+      "reviewed_render_sha256": "43edb111759b385e5b929f6378ed9b3ad59d1f1bff405e8364be71fb39fd0edb"
+    },
+    {
+      "file": "figures/figure_2_paired_calibration.pdf",
+      "width_mm": 169.99999999999028,
+      "height_mm": 134.62,
+      "minimum_font_pt": 8.0,
+      "embedded_truetype_fonts": true,
+      "reviewed_render": "qa/figure_2_paired_calibration.png",
+      "reviewed_render_sha256": "4a2ab346350a92f8b2e486961badd58ad3d3b7c78ee273eb6ad020b759c412c6"
+    },
+    {
+      "file": "figures/table_1_summary.pdf",
+      "width_mm": 169.99999999999028,
+      "height_mm": 92.71,
+      "minimum_font_pt": 7.7,
+      "embedded_truetype_fonts": true,
+      "reviewed_render": "qa/table_1_summary.png",
+      "reviewed_render_sha256": "88535639713781ab261b07ad7ab5ef8d400aa5a3c4cd5362e596dda2824d3e0d"
+    }
+  ],
+  "visual_review": "All three final PDF renders inspected at the intended 170 mm page width",
+  "execution_scope": "Local writing and typesetting from accepted CSVs and public original-paper metadata",
+  "archive_integrity": {
+    "full_archive_check_executions_this_stage": 1,
+    "formal_source_files_verified": 2517,
+    "accepted_analysis_files_verified": 106,
+    "hashes_match": true,
+    "method": "Byte-level SHA256 of archived files"
+  }
+}

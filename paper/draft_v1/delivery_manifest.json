@@ -1,0 +1,130 @@
+{
+  "sha256_algorithm": "SHA256",
+  "files": [
+    {
+      "path": "check_draft.py",
+      "bytes": 15761,
+      "sha256": "773b5f42202188a8128e2a01025ba2fd2ee6213f9c69952bcfaf1305e011ec5d"
+    },
+    {
+      "path": "count_words.py",
+      "bytes": 4319,
+      "sha256": "d91f4d8261d47f3cd22c2a011ae444c3cb6ddee2530a8ac4c9c638d026036f87"
+    },
+    {
+      "path": "DRAFT_CHECKS.json",
+      "bytes": 3380,
+      "sha256": "3102f2554a485129520376abbe625573f4435714bd387fd4af7c6d1ee6fe5865"
+    },
+    {
+      "path": "DRAFT_EVIDENCE_CHECK.json",
+      "bytes": 10118,
+      "sha256": "2bd493bbba9d4cd1c1f59e21adbd37bdd1f20b5438a019d9e27622bfe7025f63"
+    },
+    {
+      "path": "figure_manifest.json",
+      "bytes": 3424,
+      "sha256": "215be1be7d347450d09e9dbcbfd759d4811f51ea8fe91726719bda0a4fb4175c"
+    },
+    {
+      "path": "figures/figure_1_new_accuracy.pdf",
+      "bytes": 46450,
+      "sha256": "a08e5b875848a1ec0a62a008bc00fd12fc14e4ef2a9078faae4968bca7835420"
+    },
+    {
+      "path": "figures/figure_1_new_accuracy.png",
+      "bytes": 448735,
+      "sha256": "e6efbe7b19ec6f0661a07b69f97bf68206976c0f3685f77535625c18c0ff5434"
+    },
+    {
+      "path": "figures/figure_1_new_accuracy.svg",
+      "bytes": 89338,
+      "sha256": "af1715f1dc4b27c4ef65de384f1aefbc31da5bef1927d95a3c340a5216f6a2a1"
+    },
+    {
+      "path": "figures/figure_2_paired_calibration.pdf",
+      "bytes": 49857,
+      "sha256": "925ae3173ff7ce8403e611c708b2ad514c885d1a59b20cf1be430b06d0e030da"
+    },
+    {
+      "path": "figures/figure_2_paired_calibration.png",
+      "bytes": 370875,
+      "sha256": "deba40a857168d7d055b13e802ea84c4e9615f5a07ec61c2cbe08cd6782bdc0f"
+    },
+    {
+      "path": "figures/figure_2_paired_calibration.svg",
+      "bytes": 110348,
+      "sha256": "e8e858448849bd855f76e3be2482658b09a01699153a1658b903a58c055bedd3"
+    },
+    {
+      "path": "figures/table_1_summary.pdf",
+      "bytes": 53147,
+      "sha256": "f55460cb850bcdbd9bee6eefdd0c24e52841f7209dcc1e045786439a794b0cce"
+    },
+    {
+      "path": "figures/table_1_summary.png",
+      "bytes": 377448,
+      "sha256": "779fa0999ebdafd0d32f3019ebf34b2039648146a788d9d1f5ac56a3ac6b096e"
+    },
+    {
+      "path": "figures/table_1_summary.svg",
+      "bytes": 32592,
+      "sha256": "c9338daf69bd01129e37ed63269b7416843d4e93aec4012e3a11538d7e16032b"
+    },
+    {
+      "path": "FINAL_VALIDATION.json",
+      "bytes": 3633,
+      "sha256": "c82a1dd32688054751a4a187a6d9d0b85b9d3d8e82e61d6a8c472a9b0808b68a"
+    },
+    {
+      "path": "PAPER_DRAFT_V1.md",
+      "bytes": 6424,
+      "sha256": "c669118e15816e23a9aba032e955c24ccb42fe80db1639a44c6b03c702316c17"
+    },
+    {
+      "path": "PAPER_WRITING_NOTES_V1.md",
+      "bytes": 10901,
+      "sha256": "f274dbda73ba82355999169603c7d3293441b8068a4919c48dfe75a27a2e2f22"
+    },
+    {
+      "path": "prepare_paper_figures.py",
+      "bytes": 12250,
+      "sha256": "744ef65e780d715f93172d58b0a0400d96ebbb1b7d5f32dabc57430ddff3a1c5"
+    },
+    {
+      "path": "qa/figure_1_new_accuracy.png",
+      "bytes": 118435,
+      "sha256": "43edb111759b385e5b929f6378ed9b3ad59d1f1bff405e8364be71fb39fd0edb"
+    },
+    {
+      "path": "qa/figure_2_paired_calibration.png",
+      "bytes": 100001,
+      "sha256": "4a2ab346350a92f8b2e486961badd58ad3d3b7c78ee273eb6ad020b759c412c6"
+    },
+    {
+      "path": "qa/table_1_summary.png",
+      "bytes": 113258,
+      "sha256": "88535639713781ab261b07ad7ab5ef8d400aa5a3c4cd5362e596dda2824d3e0d"
+    },
+    {
+      "path": "reference_records.json",
+      "bytes": 7113,
+      "sha256": "033311c4c8f072329d58664949a1106c0fe6177362ced6ab00471c4689304496"
+    },
+    {
+      "path": "REFERENCES_VERIFICATION_V1.md",
+      "bytes": 6221,
+      "sha256": "8d682053e13da08906785f87312de27827ea6e13ff1ae1eb10c2ac215a4cbf6a"
+    },
+    {
+      "path": "WORD_COUNT.json",
+      "bytes": 1564,
+      "sha256": "286d1d64e31ce68f52ea8a02dbcb22c48ae2858d32e0f0f3e929c6ccdf2ca279"
+    },
+    {
+      "path": "WORD_COUNT.md",
+      "bytes": 1287,
+      "sha256": "8326089b4d5954456cef3c3fbc01a391510642fa5d6de740bbf30151648596b1"
+    }
+  ]
+}

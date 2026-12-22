@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 682" width="1280" height="682" font-family="Arial, DejaVu Sans, sans-serif">
+<title>Experimental design for the CLIP robustness and enhancement study</title><desc>Historical crops feed the Clean, Corrupted, and Enhanced paths. Each state shares the frozen evaluation. Prediction and pixel comparisons are aggregated separately.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#596e7a"/></marker></defs>
+<rect width="1280" height="682" fill="white"/>
+<text x="28" y="47" font-size="35" font-weight="700" fill="#203244" data-box="28 10 1020 45">Experimental design</text>
+<text x="28" y="78" font-size="21" font-weight="400" fill="#4a6070" data-box="28 55 1200 31">Paired evaluation of prompt learning under image corruption and fixed enhancement</text>
+<g id="crop" data-bounds="28 142 246 226"><rect x="28" y="142" width="246" height="226" rx="9" fill="#f2f5f6" stroke="#c8d2d7"/><text x="46" y="176" font-size="23" font-weight="700" fill="#203244" data-box="46 151 216 33">Test images</text>
+<text x="46" y="212" font-size="17" font-weight="700" fill="#203244" data-box="46 193 216 27">DTD  ·  Flowers102</text>
+<text x="46" y="241" font-size="17" font-weight="400" fill="#203244" data-box="46 222 221 27">Historical Base / New splits</text>
+<text x="46" y="280" font-size="17" font-weight="400" fill="#203244" data-box="46 261 215 27">RGB → Bicubic resize</text>
+<text x="46" y="306" font-size="17" font-weight="400" fill="#203244" data-box="46 287 215 27">→ 224 × 224 center crop</text>
+<text x="46" y="345" font-size="17" font-weight="400" fill="#536979" data-box="46 326 215 27">4,155 unique images</text></g>
+<g id="clean" data-bounds="316 108 520 65"><rect x="316" y="108" width="520" height="65" rx="9" fill="#f3f5f6" stroke="#c8d2d7"/><text x="334" y="139" font-size="22" font-weight="700" fill="#203244" data-box="334 115 100 32">Clean</text>
+<text x="441" y="139" font-size="17" font-weight="400" fill="#203244" data-box="441 120 381 27">Reference crop for both comparisons</text></g>
+<g id="corrupted" data-bounds="316 198 520 90"><rect x="316" y="198" width="520" height="90" rx="9" fill="#f3f5f6" stroke="#c8d2d7"/><text x="334" y="230" font-size="22" font-weight="700" fill="#203244" data-box="334 206 154 32">Corrupted</text>
+<text x="514" y="230" font-size="17" font-weight="400" fill="#203244" data-box="514 211 300 27">V1.0   ·   L1, L2, L3</text>
+<text x="334" y="263" font-size="17" font-weight="400" fill="#203244" data-box="334 244 482 27">Gaussian noise / blur, gamma darkening, JPEG</text></g>
+<g id="enhanced" data-bounds="316 316 520 117"><rect x="316" y="316" width="520" height="117" rx="9" fill="#fafbfb" stroke="#c8d2d7"/><text x="334" y="346" font-size="22" font-weight="700" fill="#203244" data-box="334 322 150 32">Enhanced</text>
+<text x="514" y="346" font-size="17" font-weight="400" fill="#203244" data-box="514 327 300 27">Stage 4   ·   L2, L3</text>
+<text x="334" y="377" font-size="17" font-weight="700" fill="#27689A" data-box="334 358 192 27">Noise → bilateral</text>
+<text x="542" y="377" font-size="17" font-weight="700" fill="#B25623" data-box="542 358 271 27">Blur → unsharp mask</text>
+<text x="334" y="405" font-size="17" font-weight="700" fill="#197668" data-box="334 386 400 27">Gamma → CLAHE on L</text></g>
+<g id="model" data-bounds="909 142 343 226"><rect x="909" y="142" width="343" height="226" rx="9" fill="#f2f5f6" stroke="#c8d2d7"/><text x="927" y="177" font-size="23" font-weight="700" fill="#203244" data-box="927 152 310 33">Shared model evaluation</text>
+<text x="927" y="212" font-size="17" font-weight="400" fill="#203244" data-box="927 193 314 27">ToTensor → CLIP normalization</text>
+<text x="927" y="244" font-size="17" font-weight="700" fill="#203244" data-box="927 225 310 27">Frozen CLIP ViT-B/16</text>
+<text x="927" y="271" font-size="17" font-weight="400" fill="#203244" data-box="927 252 310 27">Zero-shot CLIP  ·  deterministic</text>
+<text x="927" y="299" font-size="17" font-weight="400" fill="#203244" data-box="927 280 310 27">MaPLe, MaPLe+TCPT, PromptSRC</text>
+<text x="927" y="326" font-size="17" font-weight="400" fill="#203244" data-box="927 307 310 27">Historical seeds 1, 2, 3 each</text>
+<text x="927" y="351" font-size="16" font-weight="400" fill="#203244" data-box="927 333 311 26">Separate Base / New candidate sets</text></g>
+<path d="M 274 204 L 293 204 L 293 141 L 316 141" fill="none" stroke="#596e7a" stroke-width="2.3" marker-end="url(#arrow)" data-from="crop" data-to="clean"/>
+<path d="M 574 173 L 574 198" fill="none" stroke="#596e7a" stroke-width="2.3" marker-end="url(#arrow)" data-from="clean" data-to="corrupted"/>
+<path d="M 574 288 L 574 316" fill="none" stroke="#596e7a" stroke-width="2.3" marker-end="url(#arrow)" data-from="corrupted" data-to="enhanced"/>
+<path d="M 836 141 L 867 141 L 867 374" fill="none" stroke="#596e7a" stroke-width="2.3"  data-from="clean" />
+<path d="M 836 243 L 867 243" fill="none" stroke="#596e7a" stroke-width="2.3"  data-from="corrupted" />
+<path d="M 836 374 L 867 374" fill="none" stroke="#596e7a" stroke-width="2.3"  data-from="enhanced" />
+<path d="M 867 243 L 909 243" fill="none" stroke="#596e7a" stroke-width="2.3" marker-end="url(#arrow)"  data-to="model"/>
+<circle cx="867" cy="243" r="3.8" fill="#596e7a"/>
+<g id="semantics" data-bounds="28 474 602 159"><rect x="28" y="474" width="602" height="159" rx="9" fill="#f4f7fa" stroke="#c8d2d7"/><text x="47" y="507" font-size="23" font-weight="700" fill="#203244" data-box="47 482 560 33">Paired predictions</text>
+<text x="47" y="538" font-size="17" font-weight="400" fill="#203244" data-box="47 519 552 27">Clean → Corrupted, then Corrupted → Enhanced</text>
+<text x="47" y="566" font-size="17" font-weight="400" fill="#203244" data-box="47 547 560 27">Base / New accuracy, harmonic mean, New ECE and NLL</text>
+<text x="47" y="598" font-size="17" font-weight="700" fill="#203244" data-box="47 579 562 27">Stage 4: 240 exports  ·  249,300 prediction comparisons</text></g>
+<g id="quality" data-bounds="650 474 602 159"><rect x="650" y="474" width="602" height="159" rx="9" fill="#f4f8f7" stroke="#c8d2d7"/><text x="669" y="507" font-size="23" font-weight="700" fill="#203244" data-box="669 482 560 33">Image fidelity</text>
+<text x="669" y="538" font-size="17" font-weight="400" fill="#203244" data-box="669 519 563 27">Both altered RGB images compared with the same Clean crop</text>
+<text x="669" y="566" font-size="17" font-weight="400" fill="#203244" data-box="669 547 563 27">PSNR and SSIM calculated once per image and condition</text>
+<text x="669" y="598" font-size="17" font-weight="700" fill="#203244" data-box="669 579 563 27">4,155 images × 6 conditions = 24,930 comparisons</text></g>
+<text x="28" y="663" font-size="16" font-weight="400" fill="#4b6370" data-box="28 645 1220 26">Prediction metrics use model/seed observations. Pixel metrics use image/condition observations.</text>
+</svg>

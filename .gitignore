@@ -13,3 +13,5 @@ datasets/**/split_fewshot/
 downloads/*.tgz
 downloads/*.tar.gz
 **/model.pth.tar-*
+outputs/course_robustness_v1/
+paper/draft_v1/tmp/

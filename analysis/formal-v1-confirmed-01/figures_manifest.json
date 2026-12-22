@@ -1,0 +1,304 @@
+{
+  "source_run": "formal-v1-confirmed-01",
+  "font": "Arial",
+  "colors": {
+    "clip": "#555D66",
+    "maple": "#0072B2",
+    "tcpt": "#D55E00",
+    "promptsrc": "#009E73"
+  },
+  "line_styles": {
+    "clip": ":",
+    "maple": "-",
+    "tcpt": "--",
+    "promptsrc": "-."
+  },
+  "method_names": {
+    "clip": "Zero-shot CLIP",
+    "maple": "MaPLe",
+    "tcpt": "MaPLe+TCPT",
+    "promptsrc": "PromptSRC"
+  },
+  "seed_information": "Mean +/- sample SD for A/B, all three paired seeds and mean for C/S1",
+  "units": {
+    "accuracy": "percent",
+    "h": "percent",
+    "accuracy_drop": "percentage points",
+    "ece_delta": "percentage points",
+    "nll_delta": "nats per sample"
+  },
+  "outputs": [
+    {
+      "path": "figures/paper/figure_A_new_accuracy_curves.png",
+      "sha256": "cf0a250050052905b87dc0aba9f708838f418355f4b51a27b330396e69973a3c",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_A_new_accuracy_curves.pdf",
+      "sha256": "cd788416302d53a9e47c148fb44d013f09554dff1573c3bebfbc34699dc7bb17",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_A_new_accuracy_curves.svg",
+      "sha256": "f2b26b5c571f2709477da1e6e0879365ae1e3d17f34adb2b2aaad1abe591e568",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_B_clean_vs_drop.png",
+      "sha256": "4f66c97bde09ebc3c43689a91f57627196b09f21d43e05c8c9af1eaa77ce2d11",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_B_scatter_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_B_clean_vs_drop.pdf",
+      "sha256": "ae1a5660636edb50a9ff45b16bb09691159ed771278cc7bf6704cf157892881b",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_B_scatter_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_B_clean_vs_drop.svg",
+      "sha256": "4bc92c9dd23794519e0edc0a6addfd39399e674da5242b84db28cbe617feb5f2",
+      "audience": "paper",
+      "data_sources": [
+        "tables/figure_B_scatter_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_C_paired_calibration.png",
+      "sha256": "2536b56ca53c8516a5f400d1b572a7ae20e426072b53762f4b32a8bfa6bd879a",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_C_paired_calibration.pdf",
+      "sha256": "2beecf8a59892995d923b140ffac44bee59a8a509fbeecb905c24aba90c46fce",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_C_paired_calibration.svg",
+      "sha256": "def3b9fba27d424f2529f39247d242886619d39f418710b2a577c1003b16380f",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_D_degradation_examples.png",
+      "sha256": "bf5e3aad7a5e6f6680427a0cccac3a076bfff66ff442d51311c94ce1bd29c4c1",
+      "audience": "paper",
+      "data_sources": [
+        "assets/provenance.json"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_D_degradation_examples.pdf",
+      "sha256": "263ed33ea17de29e7c3e2ce018995966d9a0920c9af86d16e7d0feabe935bd4f",
+      "audience": "paper",
+      "data_sources": [
+        "assets/provenance.json"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_D_degradation_examples.svg",
+      "sha256": "65ef65a54a6552fa18a7780a37121a710e602348b8e1ecb4a279a4e15420ecd8",
+      "audience": "paper",
+      "data_sources": [
+        "assets/provenance.json"
+      ]
+    },
+    {
+      "path": "figures/paper/table_1_key_results.png",
+      "sha256": "7a08470fd782494dcce301c9856ab6b508bfb572640ec5e7eecb33e816777a61",
+      "audience": "paper",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/table_1_key_results.pdf",
+      "sha256": "9c621bcb182d7d7e1148611c17e55848531df918ec297251cb938a9390f5ec27",
+      "audience": "paper",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/table_1_key_results.svg",
+      "sha256": "8621fc700319c3e25e2adecc60fb2ff91ba61e7b009c20bb12e81bba00d930cf",
+      "audience": "paper",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_S1_ece_binning_sensitivity.png",
+      "sha256": "56d2db2f67f03aa197bf84570896d26e889be1dabc11940a5361bee1622ee2a0",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_S1_ece_binning_sensitivity.pdf",
+      "sha256": "218bd70b449160bbe4849380881dd5ee9d069506490a9e1f736395a43e1bd1c4",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/paper/figure_S1_ece_binning_sensitivity.svg",
+      "sha256": "4d29591767189090d7036e4fedae0d8be6c90a3b0e8c400343d377a2a2633857",
+      "audience": "paper",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_A_dtd.png",
+      "sha256": "e0abbc4c0045296541a8f914d168ac9e75eb3ffee0487e1b49e2d23aed34f348",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_A_dtd.svg",
+      "sha256": "db664e69f5d2cdecca3db9c29562d6f83d5fd7f595e14c9982bf4077e3487023",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_C_dtd.png",
+      "sha256": "d4182a64477538d5080223081bf6dc393bc0770b7802760275e24b6d71480fea",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_C_dtd.svg",
+      "sha256": "937e1f871cf860142f39e0cc03228b2069e7997e9cab1ef381ba63bebea9d559",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/table_1_dtd.png",
+      "sha256": "8a7340d5495cca14b822d56369a916e4d4717954e567a8250fc1f90bc7df38a6",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/table_1_dtd.svg",
+      "sha256": "b32a5211578501e725858a2630575d5c3d8394f24b680dec9e8817afb0334ee2",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_A_oxford_flowers.png",
+      "sha256": "ec9d36c40dbbe8ae9ae2fb78bbabf40d6c612ad43b10e71642cd75c08b08071c",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_A_oxford_flowers.svg",
+      "sha256": "fe76e71d0c7535ece4a2702b57f7aa700c8c635a64cba68e5796ee49a4eefd10",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_A_curve_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_C_oxford_flowers.png",
+      "sha256": "40e72a29f505eb6db518f6fc23a9f3529434b52568a68493d2fe5d90a0f30091",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_C_oxford_flowers.svg",
+      "sha256": "2f74f943395e6086050ff86bf307e43e1cee55f66e1030fc391636fe5de878cf",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/rq3_paired_condition_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/table_1_oxford_flowers.png",
+      "sha256": "447623f6849ccc01666f96dee3bd0c461daf5d93c5cd0b680840c7f7e71ab778",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/table_1_oxford_flowers.svg",
+      "sha256": "909195089e44bbbf33dba387ef974da98427cc5b329548aa7530ee2f56576903",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/key_experiment_summary.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_B_clean_vs_drop.png",
+      "sha256": "7ca522d2c4f23cbc666f67d71b9a7363cc5e1d7f9d4216eb607f00d890bdab82",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_B_scatter_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_B_clean_vs_drop.svg",
+      "sha256": "375d26bcd918ab50422037543e8f4c9b7854997961f171b3131e2b599c3fe317",
+      "audience": "ppt",
+      "data_sources": [
+        "tables/figure_B_scatter_per_seed.csv"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_D_degradation_examples.png",
+      "sha256": "31fa8bc1bdba7dc4c3c55617f44f7e6d1668374a8c1867c73696bc45f48c202f",
+      "audience": "ppt",
+      "data_sources": [
+        "assets/provenance.json"
+      ]
+    },
+    {
+      "path": "figures/ppt/figure_D_degradation_examples.svg",
+      "sha256": "54ed176390c38c4e199372a37e2b459165f0fad1eccf202c6da0908f729c06b9",
+      "audience": "ppt",
+      "data_sources": [
+        "assets/provenance.json"
+      ]
+    }
+  ]
+}

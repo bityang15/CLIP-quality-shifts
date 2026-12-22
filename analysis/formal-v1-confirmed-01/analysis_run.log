@@ -1,0 +1,51 @@
+CLEAN
+       dataset    method  base_accuracy_mean  new_accuracy_mean    h_mean  new_accuracy_minus_clip_mean
+           dtd      clip           53.240741          60.386473 56.588918                  0.000000e+00
+           dtd     maple           80.015432          58.172303 67.294977                 -2.214171e+00
+           dtd promptsrc           82.908951          62.278583 71.117468                  1.892110e+00
+           dtd      tcpt           80.864198          59.702093 68.556189                 -6.843800e-01
+oxford_flowers      clip           71.699905          77.446809 74.462637                  0.000000e+00
+oxford_flowers     maple           95.884774          72.789598 82.741380                 -4.657210e+00
+oxford_flowers promptsrc           97.974042          77.446809 86.509209                 -4.736952e-15
+oxford_flowers      tcpt           96.739475          74.539007 84.198742                 -2.907801e+00
+AVERAGE CORRUPTION
+       dataset    method  new_accuracy_mean    h_mean  new_accuracy_drop_pp_mean  h_drop_pp_mean  new_ece_10_mean  new_nll_mean
+           dtd      clip          47.554348 44.638923                  12.832126       11.949996         9.962071      1.841747
+           dtd     maple          48.346082 55.193571                   9.826221       12.101406        17.206855      1.984772
+           dtd promptsrc          50.798443 57.700585                  11.480140       13.416882         8.637772      1.743056
+           dtd      tcpt          48.728529 55.892257                  10.973564       12.663931        11.485936      1.862429
+oxford_flowers      clip          62.990544 61.171973                  14.456265       13.290664         5.510719      1.550163
+oxford_flowers     maple          60.366430 68.816341                  12.423168       13.925040        13.077866      1.847168
+oxford_flowers promptsrc          62.107959 70.624922                  15.338849       15.884287         7.851187      1.750078
+oxford_flowers      tcpt          62.180851 70.416529                  12.358156       13.782214        11.455839      1.821246
+CALIBRATION PAIRS BY CONDITION
+       dataset       corruption  level  tcpt_minus_maple_new_accuracy_mean  tcpt_minus_maple_h_mean  tcpt_minus_maple_new_ece_10_mean  tcpt_minus_maple_new_ece_15_mean  tcpt_minus_maple_new_ece_20_mean  tcpt_minus_maple_new_nll_mean
+           dtd            clean      0                            1.529791                 1.261212                         -5.787700                         -5.195857                         -4.968987                      -0.139581
+           dtd  gamma_darkening      1                            1.811594                 1.685874                         -6.224775                         -5.976225                         -5.913457                      -0.148739
+           dtd  gamma_darkening      2                            0.925926                 0.882612                         -5.915911                         -5.869835                         -5.267099                      -0.146889
+           dtd  gamma_darkening      3                            0.845411                 0.913252                         -5.961152                         -5.480547                         -5.414012                      -0.139132
+           dtd    gaussian_blur      1                            1.247987                 1.361868                         -6.750467                         -5.943418                         -4.934995                      -0.074098
+           dtd    gaussian_blur      2                           -3.099839                -1.641051                         -2.553622                         -2.338856                         -2.341103                      -0.021173
+           dtd    gaussian_blur      3                           -3.260870                -1.566528                         -3.472968                         -3.251468                         -3.341843                      -0.106330
+           dtd   gaussian_noise      1                            0.684380                 1.195074                         -5.494485                         -5.725937                         -4.708602                      -0.125351
+           dtd   gaussian_noise      2                            1.892110                 1.789002                         -7.505457                         -7.491633                         -7.146637                      -0.122060
+           dtd   gaussian_noise      3                            0.724638                 0.459964                         -5.854941                         -5.854941                         -5.861326                      -0.136366
+           dtd jpeg_compression      1                            1.247987                 1.065027                         -6.256854                         -6.148837                         -6.112633                      -0.143802
+           dtd jpeg_compression      2                            1.006441                 1.194209                         -5.915270                         -5.849653                         -5.478533                      -0.138482
+           dtd jpeg_compression      3                            0.563607                 1.044937                         -6.745124                         -6.766738                         -6.683212                      -0.165698
+oxford_flowers            clean      0                            1.749409                 1.457362                         -2.204962                         -2.204962                         -2.204962                      -0.035109
+oxford_flowers  gamma_darkening      1                            1.843972                 1.453650                         -2.258837                         -2.258837                         -2.258837                      -0.037890
+oxford_flowers  gamma_darkening      2                            1.914894                 1.538302                         -2.232052                         -2.232052                         -2.232052                      -0.039161
+oxford_flowers  gamma_darkening      3                            1.702128                 1.519715                         -1.834862                         -1.834862                         -1.768075                      -0.039067
+oxford_flowers    gaussian_blur      1                            1.394799                 1.035570                         -1.458738                         -1.441124                         -1.325034                      -0.043186
+oxford_flowers    gaussian_blur      2                            2.647754                 1.229854                         -0.447452                         -0.461031                         -0.562631                      -0.020276
+oxford_flowers    gaussian_blur      3                            1.560284                 2.859726                          2.543101                          2.554265                          2.583400                       0.082104
+oxford_flowers   gaussian_noise      1                            2.340426                 1.740605                         -2.746404                         -3.036617                         -2.820613                      -0.022954
+oxford_flowers   gaussian_noise      2                            4.964539                 3.769998                         -5.439765                         -5.434161                         -5.313901                      -0.120759
+oxford_flowers   gaussian_noise      3                            1.560284                 2.240969                         -1.612862                         -1.612862                         -1.584574                      -0.159244
+oxford_flowers jpeg_compression      1                            1.040189                 0.843233                         -1.325656                         -1.284629                         -1.284629                       0.018280
+oxford_flowers jpeg_compression      2                            0.874704                 0.759846                         -1.415537                         -1.415537                         -1.430334                       0.014454
+oxford_flowers jpeg_compression      3                           -0.070922                 0.210787                         -1.235256                         -1.235256                         -1.235256                       0.056634
+BINNING 0 0
+NONMONOTONIC TRANSITIONS 4
+NEGATIVE DROPS 4

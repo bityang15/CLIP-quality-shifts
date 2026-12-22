@@ -1,0 +1,22 @@
+{
+  "source": "D:\\courses\\图像与视频处理\\CLIP-Cloud-Experiment\\analysis\\final-results\\figures\\01_framework.svg",
+  "preview": "D:\\courses\\图像与视频处理\\CLIP-Cloud-Experiment\\analysis\\final-results\\figures\\01_framework.png",
+  "png": {
+    "width": 2560,
+    "height": 1364,
+    "bytes": 322297
+  },
+  "coverage": {
+    "text": 34,
+    "boundedText": 34,
+    "annotatedConnectors": 7,
+    "dagChecked": false
+  },
+  "errors": [],
+  "warnings": [],
+  "limits": [
+    "Font metrics approximate renderer metrics.",
+    "No automatic guarantee of crossings, alignment or technical accuracy.",
+    "View PNG and check source facts before delivery."
+  ]
+}
