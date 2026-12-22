@@ -1,0 +1,64 @@
+{
+  "gamma": {
+    "image_id": "dtd/images/blotchy/blotchy_0132.jpg",
+    "dataset": "dtd",
+    "group": "base",
+    "method": "maple",
+    "seed": 1,
+    "corruption": "gamma_darkening",
+    "level": 3,
+    "ground_truth": "blotchy",
+    "predictions": {
+      "clean": {
+        "top1": "blotchy",
+        "confidence": 0.2981849685666881,
+        "correct": true
+      },
+      "corrupted": {
+        "top1": "blotchy",
+        "confidence": 0.3044319225456947,
+        "correct": true
+      },
+      "enhanced": {
+        "top1": "marbled",
+        "confidence": 0.43989437707797563,
+        "correct": false
+      }
+    },
+    "quality": {
+      "delta_psnr_db": 4.849049508975806,
+      "delta_ssim": 0.1170699776783987
+    }
+  },
+  "blur": {
+    "image_id": "oxford_flowers/jpg/image_01030.jpg",
+    "dataset": "oxford_flowers",
+    "group": "base",
+    "method": "promptsrc",
+    "seed": 2,
+    "corruption": "gaussian_blur",
+    "level": 2,
+    "ground_truth": "wallflower",
+    "predictions": {
+      "clean": {
+        "top1": "wallflower",
+        "confidence": 0.902967321591469,
+        "correct": true
+      },
+      "corrupted": {
+        "top1": "marigold",
+        "confidence": 0.30508980711515093,
+        "correct": false
+      },
+      "enhanced": {
+        "top1": "wallflower",
+        "confidence": 0.6747906544388206,
+        "correct": true
+      }
+    },
+    "quality": {
+      "delta_psnr_db": 1.9619543330847515,
+      "delta_ssim": 0.060241108626536
+    }
+  }
+}

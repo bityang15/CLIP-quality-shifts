@@ -18,10 +18,9 @@
 </p>
 
 <p>
+  <a href="paper/CLIP_Quality_Shifts_Technical_Report.pdf">Technical Report (PDF)</a> |
   <a href="analysis/final-results/FINAL_RESULTS.md">Full Analysis Report</a> |
   <a href="analysis/final-results/SUMMARY_TABLES.md">Summary Tables</a> |
-  <a href="paper/draft_v1/PAPER_DRAFT_V1.pdf">Technical Report (PDF)</a> |
-  <a href="supplement.pdf">Supplementary (PDF)</a> |
   <a href="reports/E.md">Prompt Benchmark (Exp B/E)</a> |
   <a href="docs/reproduce.md">Reproducibility Guide</a>
 </p>
@@ -31,37 +30,44 @@
 ---
 
 <p align="center">
-  <img src="analysis/final-results/figures/01_framework.png" alt="Unified Experimental Framework" width="96%" />
+  <img src="assets/figures/framework.png" alt="One image, three CLIP inputs — Unified Experimental Framework" width="96%" />
 </p>
 
 <p align="center">
-  <em><strong>Figure 1. Unified paired evaluation framework.</strong> Starting from identical cropped test images, each sample is evaluated across <strong>Clean</strong>, <strong>Corrupted</strong> (Noise, Blur, Gamma, JPEG), and <strong>Enhanced</strong> (Bilateral Filter, Unsharp Mask, CLAHE) states under the same frozen CLIP ViT-B/16 backbone and candidate class ordering.</em>
+  <em><strong>Figure 1. Paired three-state evaluation framework.</strong> Starting from identical 224×224 cropped test images, each sample is evaluated across <strong>Clean</strong>, <strong>Corrupted</strong> (Gaussian Noise, Gaussian Blur, Gamma Darkening, JPEG), and <strong>Enhanced</strong> (Bilateral Filter, Unsharp Mask, CLAHE) states under the exact same frozen CLIP ViT-B/16 backbone and candidate class ordering.</em>
 </p>
 
 ## Overview
 
-Prompt learning adapts vision-language models like CLIP to downstream tasks with minimal labeled data, yet its real-world reliability depends on more than clean Base-to-New accuracy. This repository presents a **unified, reproducible empirical study** on **DTD** and **Flowers102** (CLIP ViT-B/16, 16-shot, seeds 1/2/3) examining three progressive questions:
+When vision-language models like CLIP are frozen in deployment and test images suffer from noise, blur, or underexposure, **can lightweight classical image enhancement recover open-vocabulary recognition without retraining?**
 
-1. **Prompt Learning Generalization & Calibration (Benchmark B & E):** How do representative prompt-learning and calibration methods (**Zero-shot CLIP**, **CoOp**, **DPC**, **MaPLe**, **MaPLe+TCPT**, **PromptSRC**) trade off Base accuracy, New-class generalization, and post-hoc temperature calibration?
-2. **Image Degradation Robustness (Protocol V1.0):** How do these fixed checkpoints behave under 12 image degradation conditions (Gaussian Noise, Gaussian Blur, Gamma Darkening, and JPEG Compression across severities L1–L3)?
-3. **Classical Image Enhancement Recovery (Extension V1):** Can standard RGB enhancement operators (**Unsharp Mask**, **Bilateral Filter**, **CLAHE**) recover degraded CLIP recognition and calibration — and do pixel-level fidelity gains (**PSNR / SSIM**) align with semantic recognition (**H**) and confidence calibration (**ECE / NLL**)?
+This repository presents a **unified, reproducible empirical study** on **DTD** and **Flowers102** (4,155 test images, CLIP ViT-B/16, 16-shot Base-to-New, seeds 1/2/3) spanning three progressive stages:
+
+1. **Prompt Learning Generalization & Calibration (Benchmark B & E):** Compares **Zero-shot CLIP**, **CoOp**, **DPC**, **MaPLe**, **MaPLe+TCPT**, and **PromptSRC** on Base/New generalization and Base-validation temperature scaling.
+2. **Image Degradation Robustness (Protocol V1.0):** Evaluates fixed checkpoints across 12 synthetic degradation conditions (4 corruptions × 3 severities L1–L3) on accuracy, harmonic mean `H`, relative drop, `ECE`, and `NLL`.
+3. **Classical Enhancement Recovery & Reliability (Extension V1):** Tracks **24,930 image-quality pairs** and **249,300 paired predictions** across Clean → Corrupted → Enhanced states to test whether pixel fidelity (**PSNR / SSIM**), semantic recognition (**H**), and confidence calibration (**ECE / NLL**) move together.
 
 > [!IMPORTANT]
 > **Key Empirical Takeaways**
-> - **Generalization vs. Transfer:** Prompt learning raises Clean Base accuracy by **+24.18 to +29.67 pp** over Zero-shot CLIP, but gains do not transfer equally to New classes. **PromptSRC** achieves the highest Clean harmonic mean (**71.12%** on DTD, **86.51%** on Flowers102) and the lowest raw New ECE (**5.80%** / **5.26%**).
-> - **Metric-Dependent Robustness:** Under 12 degradation conditions, **PromptSRC** leads in absolute average H (**57.70%** / **70.62%**), while **Zero-shot CLIP** exhibits the smallest relative H drop (**11.95 / 13.29 pp**). Under severe L3 noise and blur, **MaPLe+TCPT** and **MaPLe** surpass PromptSRC in multiple regimes.
-> - **Enhancement Recovery Depends on Degradation Type:** Across 48 dataset × method × degradation × severity cells, macro-average H drops from **73.93%** (Clean) to **50.93%** (Corrupted) and recovers to **52.66%** (Enhanced). **Unsharp Mask** recovers **21.05%** of Blur H loss (improving **16/16** method-conditions, +2.95 to +9.90 pp); **Bilateral Filter** recovers only **0.86%** of Noise loss; **CLAHE** *reduces* Gamma H across all **16/16** method-conditions (−1.63 to −2.21 pp).
-> - **The Fidelity–Recognition–Calibration Paradox:** Every enhancement condition improves PSNR (+0.20 to +2.70 dB) and SSIM (+0.0035 to +0.1718), yet ΔPSNR and ΔH are negatively rank-correlated (**Spearman ρ = −0.497**; ΔSSIM vs. ΔH **ρ = −0.231**). Meanwhile, macro New NLL improves (**2.1510 → 2.1000 nats**) while New ECE15 slightly worsens (**12.39% → 12.65%**).
+> - **Base Gains Do Not Transfer Equally to New Classes:** Prompt learning improves Clean Base accuracy by **+24.18 to +29.67 pp** over Zero-shot CLIP, yet MaPLe and MaPLe+TCPT trail Zero-shot on Clean New accuracy. **PromptSRC** achieves the highest Clean harmonic mean (**71.12%** on DTD, **86.51%** on Flowers102).
+> - **Robustness Rankings Depend on the Metric:** Across 12 degradation conditions, **PromptSRC** leads in average absolute H (**57.70%** / **70.62%**), while **Zero-shot CLIP** suffers the smallest relative H drop (**11.95 / 13.29 pp**). Under severe L3 noise and blur, **MaPLe+TCPT** and **MaPLe** overtake PromptSRC in multiple regimes.
+> - **Enhancement Recovery Is Highly Operator-Specific:** Macro-average H drops from **73.93%** (Clean) to **50.93%** (Corrupted) and recovers to **52.66%** (Enhanced), recovering **7.51%** of total loss. **Unsharp Mask** recovers **21.05%** of Blur H loss (improving **16/16** method-conditions, +6.74 pp avg); **Bilateral Filter** recovers only **0.86%** of Noise loss (+0.30 pp avg); **CLAHE** *worsens* Gamma H across all **16/16** method-conditions (−1.87 pp avg).
+> - **Fidelity, Recognition, and Calibration Diverge:** All 12 enhancement conditions improve PSNR and SSIM, yet ΔPSNR vs. ΔH is negatively rank-correlated (**Spearman ρ = −0.497**; ΔSSIM vs. ΔH **ρ = −0.231**). Meanwhile, enhancement improves New NLL (**−0.0509 nats/image**) while slightly worsening New ECE15 (**+0.25 pp**).
 
 ---
 
-## Experimental Scale
+## Quick Start (Zero External Dependencies)
 
-| Stage | Scope & Methods | Verified Artifacts | Primary Entry |
-| --- | --- | --- | --- |
-| **Stage 1: Cloud Prompt Learning** | 16-shot Base-to-New on RTX 4090 D (CoOp, DPC, MaPLe, MaPLe+TCPT, PromptSRC, Zero-shot CLIP; seeds 1–3) | 30 final checkpoints, 94 prediction files, temperature scaling | [Exp E Summary](reports/E.md) / [Exp B Report](reports/B.md) |
-| **Stage 2: Degradation Evaluation** | Clean + 4 corruptions (Noise, Blur, Gamma, JPEG) × 3 severities (12 conditions) | Unified V1.0 protocol, seed-paired accuracy & calibration analysis | [Protocol V1.0](course_eval/PROTOCOL_V1.md) / [Technical Report (PDF)](paper/draft_v1/PAPER_DRAFT_V1.pdf) |
-| **Stage 3: Enhancement Recovery** | Noise→Bilateral, Blur→Unsharp Mask, Gamma→CLAHE on L2/L3 (4,155 test images × 6 conditions) | 24,930 image-quality records, 249,300 paired predictions, 3-stage error tracking | [Final Results](analysis/final-results/FINAL_RESULTS.md) / [Summary Tables](analysis/final-results/SUMMARY_TABLES.md) |
+Clone the repository and reproduce the case studies and headline summary tables directly from saved evaluation records using only the Python standard library:
+
+```bash
+git clone https://github.com/bityang15/CLIP-quality-shifts.git
+cd CLIP-quality-shifts
+
+python demo.py --case gamma     # CLAHE counterexample: +4.85 dB PSNR, yet blotchy -> marbled (wrong)
+python demo.py --case blur      # Unsharp Mask recovery: marigold (wrong) -> wallflower (correct)
+python recompute_results.py     # Recompute all headline Clean / Corrupted / Enhanced tables from data/
+```
 
 ---
 
@@ -88,7 +94,19 @@ Mean ± sample standard deviation across 3 seeds (`ddof=1`). Accuracy, harmonic 
 
 ---
 
-### 2. Degradation Loss & Classical Enhancement Recovery
+### 2. Image Degradation Robustness (12 Conditions)
+
+<p align="center">
+  <img src="assets/figures/degradation_heatmap.png" alt="12-Condition Degradation H Heatmap" width="96%" />
+</p>
+
+<p align="center">
+  <em><strong>Figure 2. Harmonic mean H (%) across 4 corruptions × 3 severities (L1–L3).</strong> Framed cells mark the highest L3 score per dataset and corruption type. No single method dominates every severe degradation regime.</em>
+</p>
+
+---
+
+### 3. Classical Enhancement Recovery & Fidelity Paradox
 
 Macro-average across both datasets, 4 evaluated models (Zero-shot CLIP, MaPLe, MaPLe+TCPT, PromptSRC), and L2/L3 severities.
 
@@ -100,51 +118,72 @@ Macro-average across both datasets, 4 evaluated models (Zero-shot CLIP, MaPLe, M
 | **Overall (6 Conditions)** | **73.93** | **50.93** | **52.66** | **23.00** | **+1.73** | **+7.51%** | **28 / 48** |
 
 <p align="center">
-  <img src="analysis/final-results/figures/02_h_scores.png" alt="Corrupted vs Enhanced H-scores" width="96%" />
+  <img src="assets/figures/enhancement_by_corruption.png" alt="Mean Delta H by Corruption" width="42%" />
+  &nbsp;&nbsp;
+  <img src="assets/figures/fidelity_vs_recognition.png" alt="Fidelity vs Recognition Scatter" width="53%" />
 </p>
 
 <p align="center">
-  <em><strong>Figure 2. Corrupted vs. Enhanced H-scores across datasets, methods, and severities.</strong> Unsharp Mask consistently recovers Blur performance across all 16 method-conditions, whereas CLAHE consistently degrades Gamma recognition despite visual brightening.</em>
+  <em><strong>Figure 3. Left:</strong> Mean ΔH by corruption type. <strong>Right:</strong> Image fidelity gain (ΔPSNR / ΔSSIM) vs. recognition gain (ΔH). Gamma + CLAHE achieves the highest fidelity boost (+2.45 to +2.70 dB PSNR) while consistently degrading recognition (Spearman ρ = −0.497 for ΔPSNR vs. ΔH).</em>
+</p>
+
+#### Real Paired Case Studies
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Case</th>
+      <th align="center">Clean</th>
+      <th align="center">Corrupted</th>
+      <th align="center">Enhanced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Recovery Case</strong><br/>Flowers102 / Blur L2<br/>PromptSRC (seed 2)<br/><code>+1.96 dB PSNR</code></td>
+      <td align="center"><img src="assets/figures/flowers_clean.png" width="135" /><br/><code>wallflower</code> (90.3%) ✅</td>
+      <td align="center"><img src="assets/figures/flowers_corrupted.png" width="135" /><br/><code>marigold</code> (30.5%) ❌</td>
+      <td align="center"><img src="assets/figures/flowers_enhanced.png" width="135" /><br/><code>wallflower</code> (67.5%) ✅</td>
+    </tr>
+    <tr>
+      <td><strong>Counterexample</strong><br/>DTD / Gamma L3<br/>MaPLe (seed 1)<br/><code>+4.85 dB PSNR</code></td>
+      <td align="center"><img src="assets/figures/case_gamma_clean.png" width="135" /><br/><code>blotchy</code> (29.8%) ✅</td>
+      <td align="center"><img src="assets/figures/case_gamma_corrupted.png" width="135" /><br/><code>blotchy</code> (30.4%) ✅</td>
+      <td align="center"><img src="assets/figures/case_gamma_enhanced.png" width="135" /><br/><code>marbled</code> (44.0%) ❌</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+### 4. Error Transitions & Confidence Calibration Divergence
+
+<p align="center">
+  <img src="assets/figures/transitions_and_calibration.png" alt="Error Transitions and Calibration Divergence" width="96%" />
+</p>
+
+<p align="center">
+  <em><strong>Figure 4. Sample-level prediction transitions and calibration divergence across 134,280 paired New-class predictions.</strong> Corruption causes 42.73% of New predictions to change their Top-1 label (including 20,456 wrong-to-wrong label flips). After enhancement, New NLL improves (−0.0509 nats/image) while 15-bin ECE worsens (+0.25 pp).</em>
 </p>
 
 ---
 
-### 3. Fidelity vs. Recognition Paradox & Qualitative Examples
-
-<p align="center">
-  <img src="analysis/final-results/figures/03_quality_and_recognition.png" alt="Image Fidelity vs Recognition Change" width="96%" />
-</p>
-
-<p align="center">
-  <em><strong>Figure 3. Image fidelity gain (ΔPSNR / ΔSSIM) vs. recognition gain (ΔH).</strong> All 12 conditions improve PSNR and SSIM, yet CLAHE yields the largest fidelity boost on Gamma (+2.45 to +2.70 dB PSNR, up to +0.1718 SSIM) while hurting H the most (Spearman ρ = −0.497 for ΔPSNR vs. ΔH).</em>
-</p>
-
-<p align="center">
-  <img src="analysis/final-results/figures/05_matched_images.png" alt="Clean vs Corrupted vs Enhanced Examples" width="96%" />
-</p>
-
-<p align="center">
-  <em><strong>Figure 4. Matched visual comparison at severity L2</strong> on DTD (<code>banded_0060.jpg</code>) and Flowers102 (<code>image_01030.jpg</code>), illustrating edge restoration under Unsharp Mask and local contrast shifts under CLAHE.</em>
-</p>
-
----
-
-## Detailed Analysis & Archive
+## Detailed Analysis, Navigation & Archive
 
 <details>
-<summary><strong>Confidence Calibration & Temperature Scaling Results</strong></summary>
+<summary><strong>Detailed Error-Bar Plots & Base-to-New Temperature Scaling</strong></summary>
 
 <br />
 
-- **Enhancement Calibration Divergence:** Across the 6 formal enhancement conditions, macro New NLL decreases from **2.1510** to **2.1000 nats/image**, whereas New ECE15 increases from **12.3941%** to **12.6482%** (same positive direction under 10 and 20 bins).
-- **Base-to-New Temperature Transfer (Exp B & E):** Fitting scalar temperature on the Base validation split improves New ECE/NLL on DTD for MaPLe, MaPLe+TCPT, CoOp, and DPC, but *degrades* New calibration on Flowers102 across all methods — highlighting domain-shift limits of Base-only post-hoc calibration.
+- **Per-Method H Recovery:** Detailed Corrupted vs. Enhanced H-scores with 3-seed sample standard deviations across all 48 cells.
+- **Base-to-New Temperature Transfer (Exp B & E):** Fitting scalar temperature on the Base validation split improves New ECE/NLL on DTD for MaPLe, MaPLe+TCPT, CoOp, and DPC, but *degrades* New calibration on Flowers102 across all methods.
 
 <p align="center">
-  <img src="analysis/final-results/figures/04_calibration.png" alt="Paired New-class Calibration Changes" width="92%" />
+  <img src="analysis/final-results/figures/02_h_scores.png" alt="Per-method Corrupted vs Enhanced H-scores" width="92%" />
 </p>
 
 <p align="center">
-  <img src="outputs/E/figures/main_comparison/new_calibration_raw_vs_temperature.png" alt="Raw vs Temperature-Scaled Calibration" width="92%" />
+  <img src="outputs/E/figures/main_comparison/new_calibration_raw_vs_temperature.png" alt="Raw vs Temperature-Scaled New Calibration" width="92%" />
 </p>
 
 </details>
@@ -156,12 +195,11 @@ Macro-average across both datasets, 4 evaluated models (Zero-shot CLIP, MaPLe, M
 
 | Category | Resource |
 | --- | --- |
+| **Technical Report** | [Technical Report (PDF)](paper/CLIP_Quality_Shifts_Technical_Report.pdf) \| [LaTeX Source](paper/tex/main.tex) |
 | **Final Synthesis** | [Full Analysis Report](analysis/final-results/FINAL_RESULTS.md) \| [Summary Tables (Tables 1–8)](analysis/final-results/SUMMARY_TABLES.md) \| [Verification Notes](analysis/final-results/ANALYSIS_NOTES.md) |
-| **Technical Reports** | [Technical Report (PDF)](paper/draft_v1/PAPER_DRAFT_V1.pdf) \| [Markdown Draft](paper/draft_v1/PAPER_DRAFT_V1.md) \| [Supplementary Material (PDF)](supplement.pdf) |
-| **Cloud Benchmark (B & E)** | [Exp E Summary (with DPC & CoOp)](reports/E.md) \| [Exp B Report (MaPLe / TCPT / PromptSRC)](reports/B.md) \| [Execution Log](reports/execution.md) |
+| **Prompt Benchmark (B & E)** | [Exp E Summary (with CoOp & DPC)](reports/E.md) \| [Exp B Report (MaPLe / TCPT / PromptSRC)](reports/B.md) \| [Execution Log](reports/execution.md) |
 | **Protocols & Configs** | [Degradation Protocol V1.0](course_eval/PROTOCOL_V1.md) \| [Enhancement Protocol V1](analysis/extension-v1/enhancement/ENHANCEMENT_PROTOCOL_V1.md) \| [Exp B Protocol](docs/protocol-B.md) \| [B Manifest](records/config_manifest.json) \| [E Manifest](records/E_config_manifest.json) |
-| **Environment & Reuse** | [Reproducibility Guide](docs/reproduce.md) \| [Cloud Environment](docs/environment.md) \| [pip freeze](records/pip_freeze.txt) |
-| **Integrity & Checkpoints** | [Repository Checks](records/repository_checks.json) \| [Local Checkpoint Manifest (30 ckpts)](records/checkpoints.json) |
+| **Environment & Verification** | [Reproducibility Guide](docs/reproduce.md) \| [Cloud Environment](docs/environment.md) \| [pip freeze](records/pip_freeze.txt) \| [Repository Checks](records/repository_checks.json) \| [Local Checkpoint Manifest (30 ckpts)](records/checkpoints.json) |
 
 </details>
 
@@ -171,38 +209,39 @@ Macro-average across both datasets, 4 evaluated models (Zero-shot CLIP, MaPLe, M
 <br />
 
 ```text
-CLIP-Cloud-Experiment/
+CLIP-quality-shifts/
+├── demo.py                     # Zero-dependency CLI demo for paired Blur & Gamma case studies
+├── recompute_results.py        # Zero-dependency recomputation of headline tables from data/
+├── data/                       # Curated summary CSVs & case study records
+├── assets/figures/             # Overview diagrams, heatmaps & visual case comparisons
+├── paper/
+│   ├── CLIP_Quality_Shifts_Technical_Report.pdf
+│   └── tex/                    # Clean LaTeX source & vector figures
 ├── analysis/
-│   ├── final-results/          # Unified RQ1–RQ4 synthesis, summary tables & publication figures
+│   ├── final-results/          # Unified RQ1–RQ4 synthesis, summary tables & figures
 │   ├── formal-v1-confirmed-01/ # V1.0 degradation tables & diagnostic plots
 │   └── extension-v1/           # Enhancement protocol, formal runs & error-transition audits
 ├── course_eval/                # Unified corruption, inference, metric & visualization suite (V1.0)
-├── paper/draft_v1/             # Technical report (Markdown / PDF) & figures
 ├── code/                       # Pinned working copies (PromptSRC_expB, DPC_expE, Dassl.pytorch, DePT)
 ├── datasets/                   # Official splits, class names & SPLE annotations
-├── outputs/
-│   ├── B/                      # Exp B training logs, configs, predictions, CSVs & plots
-│   └── E/                      # Exp E training logs, configs, predictions, CSVs & plots
+├── outputs/                    # Exp B & E training logs, configs, predictions, CSVs & plots
 ├── reports/                    # Exp B, Exp E & execution reports
 ├── docs/                       # Protocols, environment notes & reproducibility instructions
 ├── records/                    # Acceptance checks, sample manifests, SHA256 hashes & patches
 ├── scripts/                    # Data preparation, environment verification & analysis scripts
-├── tools/                      # Archive integrity checker (verify_archive.py)
-└── supplement.pdf              # Supplementary material
+└── tools/                      # Archive integrity checker (verify_archive.py)
 ```
 
 </details>
 
 <details>
-<summary><strong>Quick Start, Verification & Local Checkpoints</strong></summary>
+<summary><strong>Archive Verification & Local Checkpoints</strong></summary>
 
 <br />
 
-Clone the repository and verify the SHA256 integrity of archived code, logs, predictions, and tables using only the Python standard library:
+Verify the SHA256 integrity of archived code, logs, predictions, and tables using only the Python standard library:
 
 ```bash
-git clone https://github.com/bityang15/CLIP-Cloud-Experiment.git
-cd CLIP-Cloud-Experiment
 python tools/verify_archive.py
 ```
 

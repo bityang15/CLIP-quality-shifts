@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[top=20mm,bottom=18mm,left=23mm,right=23mm]{geometry}
+\usepackage{graphicx,amsmath,lmodern,caption,xcolor,fancyhdr,pgfplots}
+\usepackage{placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont{TeX Gyre Termes}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{172C43}
+\definecolor{muted}{HTML}{4A6179}
+\definecolor{rulegray}{HTML}{CCD6E0}
+\definecolor{noise}{HTML}{306B95}
+\definecolor{blur}{HTML}{A45126}
+\definecolor{gamma}{HTML}{1A7A68}
+\hypersetup{pdftitle={基于 CLIP 提示学习的图像退化、增强与可靠性评测},pdfauthor={}}
+\ctexset{section={format=\large\bfseries\color{ink}\raggedright,beforeskip=11pt,afterskip=4pt},
+  subsection={format=\normalsize\bfseries\color{ink}\raggedright,beforeskip=7pt,afterskip=2pt}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{9pt plus 2pt minus 3pt}
+\setlength{\headheight}{15pt}
+\linespread{1.13}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=quad,skip=4pt,hypcap=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Technical Report}
+\fancyhead[R]{\small\color{muted}CLIP 图像退化、增强与可靠性评测}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+
+\newcommand{\casecell}[4]{%
+  \begin{minipage}[t]{.32\linewidth}
+  \centering
+  {\small\strut #2}\par\vspace{2pt}%
+  \includegraphics[width=.95\linewidth]{figures/#1}\par
+  {\small\strut #3\\#4}
+  \end{minipage}%
+}
+
+\begin{document}
+\begin{center}
+{\zihao{-2}\bfseries\color{ink} 基于 CLIP 提示学习的图像退化、增强与可靠性评测\par}
+\vspace{7pt}
+{\small\color{muted}CLIP-quality-shifts \quad|\quad Technical Report}
+\end{center}
+\vspace{2pt}
+\noindent{\bfseries\color{ink} 摘要}\quad
+面对噪声、模糊或光照不足等图像退化，如果视觉语言模型本身已经冻结、不便重新训练，直接在输入端加入传统图像增强能否挽回识别性能？本文在 DTD 与 \mbox{Flowers102} 两个数据集上，固定四种 CLIP 模型配置，对同一张测试图在干净、退化和增强三种状态下的识别准确率、图像保真度及置信度校准进行了配对评测。实验显示，传统增强在整体上仅将 Base 与 New 准确率的调和均值（$H$）拉回 1.73 个百分点，只补回了原退化损失的 7.51\%，且不同方法之间差异悬殊：反锐化掩模对模糊图像的恢复效果最明显，双边滤波对噪声的帮助微乎其微，而 CLAHE 在暗化图像上虽然显著提高了像素保真度，却反而拉低了识别准确率。与此同时，增强之后新类的负对数似然（NLL）有所下降，但期望校准误差（ECE）却随之上升。这些结果说明，不能单凭画质指标或肉眼观感决定是否引入前处理，实际部署时必须结合目标退化类型，同时考察识别增益与置信度变化。
+
+\noindent{\bfseries\color{ink} 关键词}\quad CLIP；提示学习；图像退化；图像增强；置信度校准
+
+\section{引言}
+
+CLIP 通过大规模图文对比学习，展现出很强的零样本与开放词汇识别能力 \cite{clip}；在此基础上，CoOp 与 CoCoOp 等工作引入了可学习的提示向量，让模型只需少量样本就能适配下游分类任务 \cite{coop,cocoop}。不过，真实场景采集到的图像往往并不理想，噪声、失焦模糊、欠曝和压缩失真都很常见。自 ImageNet-C 提出常见退化评测基准以来，不少研究开始关注 CLIP 在分布偏移下的鲁棒性 \cite{imagenetc,fang,tu}。为了应对退化，已有工作大致沿着两条路线展开：像 DA-CLIP 这样利用退化感知表征辅助图像复原 \cite{daclip}，或者像 BATCLIP 那样在测试阶段动态调整模型参数 \cite{batclip}。
+
+但在不少实际系统里，模型权重是锁死的，在线更新参数或者外挂一个庞大的深度复原网络成本都太高。相比之下，在输入端串接一个去噪、锐化或亮度校正等经典增强算子，改动最小、开销也最低。本文关心的正是这样一个朴素而具体的问题：在模型完全冻结的前提下，传统图像增强到底能帮 CLIP 补回多少退化损失？进一步地，我们希望通过同一批图像的配对追踪，厘清四个环节上的表现：干净图像上提示学习在已见类（Base）攒下的优势能否顺利带到未见类（New）；图像退化后，哪些模型的绝对准确率更高、哪些模型掉点更少；经典增强究竟能挽回多少掉点、纠正多少误判；以及像素保真度、识别准确率和置信度校准这三套指标，在增强前后是不是朝同一个方向走。
+
+\section{同图三态评测方案}
+
+实验选取了纹理数据集 DTD \cite{dtd} 和花卉数据集 \mbox{Flowers102} \cite{flowers}，共包含 4155 张测试图像。视觉骨干统一采用 ViT-B/16，对比零样本 CLIP、MaPLe \cite{maple}、MaPLe+TCPT \cite{tcpt} 和 PromptSRC \cite{promptsrc} 四种配置。评测遵循标准的 Base/New 分组设定：三种提示学习方法均在 Base 类别上以每类 16 张图完成少样本适配，各跑三个随机种子以减少波动；零样本模型不涉及训练随机性，单次评测即可。
+
+为了把样本差异彻底剥离掉，本文采用“同图三态”的配对流程（见图~\ref{fig:protocol}）。每一张中心裁剪为 $224 \times 224$ 的图像，都会依次以干净、退化和增强三种形态，送入完全相同的冻结模型与候选类别集进行推理。退化涵盖高斯噪声、高斯模糊、伽马暗化和 JPEG 压缩四类，每类设 L1 到 L3 三个递增强度；增强则针对前三类退化的中重度情形（L2、L3），分别采用双边滤波 \cite{bilateral} 应对噪声、反锐化掩模 \cite{dip} 应对模糊、CLAHE \cite{clahe} 应对暗化。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.84\linewidth]{figures/protocol.png}
+  \caption{同图三态评测流程。}
+  \label{fig:protocol}
+\end{figure}
+\FloatBarrier
+
+评价指标分为三个维度。识别方面，先在每个随机种子内计算 Base 与 New 准确率的调和均值 $H$，再在方法内部取平均，跨条件汇总时各组合等权计入。图像保真度以干净裁剪图为参考，计算 PSNR 与 SSIM \cite{ssim}。可靠性方面，考虑到开放词汇识别里未见类更容易出错，本文在 New 类上统计了 15 分箱期望校准误差（ECE）与负对数似然（NLL）\cite{calibration}。
+
+\section{实验结果与分析}
+
+\subsection{干净图像：已见类增益并未普遍迁移到新类}
+
+在没有退化的干净图像上，提示学习对已见类的拟合效果非常直接：三种提示方法的 Base 准确率比零样本 CLIP 高出了 24.18 到 29.67 个百分点。但切到未见类后，情况并不乐观。MaPLe 和 MaPLe+TCPT 在两个数据集上的 New 准确率全都低于零样本，说明少样本微调在贴合基类的同时，确实削弱了模型原本的开放词汇泛化能力。四种配置里，PromptSRC 的综合表现最稳，两个数据集上的 $H$ 均排第一——在 DTD 上它的 New 准确率比零样本高出 1.89 个百分点，而在 \mbox{Flowers102} 上两者的新类准确率刚好打平（同为 77.45\%），$H$ 的领先完全来自基类。
+
+\subsection{退化条件：绝对水平与抗跌能力给出不同排序}
+
+把四类三级退化合在一起看，PromptSRC 的平均 $H$ 依然排在最前面，DTD 和 \mbox{Flowers102} 分别达到 57.70\% 和 70.62\%。但如果换一个角度，看模型相对各自干净基线掉了多少点，最抗跌的反而是零样本 CLIP——它在两个数据集上的 $H$ 降幅分别为 11.95 和 13.29 个百分点，小于所有提示学习方法，不过这和它本身干净起点偏低也有关系。
+
+更有意思的是，如果只盯住退化后的新类泛化，排序会直接反转：在 \mbox{Flowers102} 的退化 New 准确率上，零样本以 62.99\% 超过了全部三种提示方法。此外，一旦进入重度模糊（L3）这类极端条件，领先者也不再固定（图~\ref{fig:robustness}）：DTD 上排第一的是 MaPLe（30.00\%），到了 \mbox{Flowers102} 上则变成了 MaPLe+TCPT（40.24\%）。这说明退化场景下并不存在处处通吃的单一模型。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/robustness.png}
+  \caption{四类三级退化下的 $H(\%)$ 热力图。}
+  \label{fig:robustness}
+\end{figure}
+\FloatBarrier
+
+\subsection{增强恢复：整体幅度有限，收益高度集中在锐化}
+
+把两个数据集、四种模型和六个增强条件构成的 48 组实验等权平均后，退化让平均 $H$ 从干净时的 73.93\% 跌到了 50.93\%，加上经典增强后也只回升到 52.66\%，净增 1.73 个百分点，相当于只挽回了原退化损失的 7.51\%。
+
+不过，这个平淡的均值其实掩盖了不同算子之间的剧烈分化。如果把三类增强拆开来看，几乎所有正收益都来自模糊组的锐化：反锐化掩模在全部 16 组模糊实验里无一例外地提升了 $H$，平均拉高 6.74 个百分点，挽回了模糊组 21.05\% 的掉点；对于那些干净时能答对、模糊后答错的 New 类样本，锐化救回了 28.27\%。这不难理解，高斯模糊主要抹掉了图像的高频轮廓，锐化恰好把边缘对比度补了回来。相比之下，双边滤波对高斯噪声几乎帮不上忙，平均 $H$ 只涨了 0.30 个百分点，仅纠正了 4.20\% 的退化新增错误——在压制噪声的同时，滤波往往也把细粒度分类依赖的局部纹理一起磨平了。至于暗化组使用的 CLAHE，不仅没能挽回损失，反而让平均 $H$ 又掉了 1.87 个百分点。
+
+\begin{figure}[!htbp]
+  \centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=.86\linewidth,height=46mm,
+    xmin=0,xmax=3,xlabel={$\Delta$PSNR（dB）},
+    ymin=-3,ymax=11,ylabel={$\Delta H$（百分点）},
+    xtick={0,.5,1,1.5,2,2.5,3},ytick={-2,0,2,4,6,8,10},
+    grid=major,grid style={rulegray!65},axis line style={muted},
+    tick label style={font=\small},label style={font=\small},
+    legend style={at={(.5,1.03)},anchor=south,draw=none,font=\small,legend columns=3,column sep=7pt},
+    clip=false]
+    \addplot[muted,thin,forget plot] coordinates {(0,0) (3,0)};
+    \addplot[only marks,mark=*,mark size=2.7pt,noise] table[x=delta_psnr_db,y=delta_h_pp,col sep=comma] {figures/noise.csv};
+    \addlegendentry{噪声＋双边滤波}
+    \addplot[only marks,mark=triangle*,mark size=3.1pt,blur] table[x=delta_psnr_db,y=delta_h_pp,col sep=comma] {figures/blur.csv};
+    \addlegendentry{模糊＋锐化}
+    \addplot[only marks,mark=square*,mark size=2.65pt,gamma] table[x=delta_psnr_db,y=delta_h_pp,col sep=comma] {figures/gamma.csv};
+    \addlegendentry{暗化＋CLAHE}
+  \end{axis}
+\end{tikzpicture}
+  \caption{增强相对退化输入的 $\Delta\text{PSNR}$ 与 $\Delta H$ 散点图。}
+  \label{fig:quality}
+\end{figure}
+\FloatBarrier
+
+\subsection{指标背离：保真度、识别率与校准并不同步}
+
+从图~\ref{fig:quality} 可以清楚看到，在四个暗化实验条件里，CLAHE 让平均 PSNR 和 SSIM 全线走高，但对应的 $H$ 却全都落在了零线以下。图~\ref{fig:cases} 给出了两个直观的例子：左侧的模糊花卉经过锐化后，花瓣轮廓重新变得清晰，原本误判为 marigold 的样本被拉回了正确类别 wallflower；右侧的暗化纹理图经过 CLAHE 后，PSNR 一下子提高了 4.85 dB，画面确实亮了不少，但局部直方图均衡过度拉大了对比度，破坏了原本的纹理分布，结果让原本在干净和暗化状态下都能认对的 blotchy 被错判成了 marbled。
+
+把暗化组的所有样本合起来统计，就能看出这种“帮倒忙”绝非个例：CLAHE 一共纠正了 1172 条 New 类预测，但同期却新造出了 1979 条错误，其中有 1544 条原本在干净和退化时都是对的。其实，退化带来的底层预测抖动比宏观准确率反映的还要剧烈——在参与增强评测的六个退化条件下，从干净到退化有 42.73\% 的 New 类预测换了输出类别，而正误状态发生改变的只有 27.50\%，中间多出来的 20456 条样本，全都是“本来就没答对，退化后又换了个错类”。如果只盯着总准确率，这类预测漂移就会被完全忽略。
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}
+    \centering\small
+    \textbf{(a) \mbox{Flowers102}，模糊 L2}\\
+    PromptSRC，种子 2\par\vspace{3pt}
+    \casecell{flowers_clean.png}{干净}{wallflower}{90.3\%}\hfill
+    \casecell{flowers_corrupted.png}{退化}{marigold}{30.5\%}\hfill
+    \casecell{flowers_enhanced.png}{增强}{wallflower}{67.5\%}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}
+    \centering\small
+    \textbf{(b) DTD，暗化 L3}\\
+    MaPLe，种子 1\par\vspace{3pt}
+    \casecell{dtd_clean.png}{干净}{blotchy}{29.8\%}\hfill
+    \casecell{dtd_corrupted.png}{退化}{blotchy}{30.4\%}\hfill
+    \casecell{dtd_enhanced.png}{增强}{marbled}{44.0\%}
+  \end{minipage}
+  \caption{正式预测的两组 Base 案例对比。}
+  \label{fig:cases}
+\end{figure}
+\FloatBarrier
+
+识别率与置信度校准之间同样存在背离。整体来看，增强后 New 类的 NLL 平均降低了 0.0509 nats/图，但 15 分箱 ECE 却上升了 0.2540 个百分点。拿 DTD 的 L2 模糊来说，锐化把 $H$ 拉高了 5.11 个百分点，NLL 也降了 0.1424 nats/图，可 ECE 反而涨了 1.22 个百分点。这两个指标一降一升并不矛盾：NLL 盯的是真实类别拿到的概率，增强后模型给正确类的打分整体提高了，所以 NLL 变小；但 ECE 衡量的是预测置信度与实际命中率之间的偏差，增强往往也会把部分样本的 softmax 概率推得过高，一旦拉大了置信度与真实准确率的差距，ECE 就会往上走。
+
+\section{讨论与结语}
+
+回到最初的问题，对于权重冻结、不便重训的 CLIP 分类系统，传统图像增强并不是一个可以无脑开启的通用开关。在模糊退化场景下，轻量级锐化确实值得优先尝试；但面对暗化或噪声时，绝不能因为 PSNR、SSIM 变高或者人眼觉得画面更亮更干净，就直接把增强算子放进推理链路，而必须在目标数据上同时核对它到底救回了多少错例、又误伤了多少原本正确的样本。
+
+同样地，在实际选型与部署中，单一指标也很容易误导判断。比较不同提示学习方法时，最好把退化后的新类准确率、综合 $H$ 以及相对干净基线的掉点幅度放在一起看。而对于那些依靠置信度阈值做拒识或转交人工审核的系统，分布偏移和输入增强都会打破原有的校准关系 \cite{ovadia,minderer}，即便准确率上去了，也得在目标分布上重新校准阈值，核实实际覆盖率与误判率。最后需要指出，本文的结论来自 DTD 与 \mbox{Flowers102} 两个细粒度数据集、固定的 ViT-B/16 骨干以及单类合成退化设定；在真实场景常见的未知退化或多重混合退化下，传统增强与其他测试时适配手段的组合效果还有待后续实验进一步检验。
+
+\clearpage
+
+\begingroup
+\small\linespread{1.10}\selectfont\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{clip} Radford A, et al. Learning Transferable Visual Models From Natural Language Supervision. \href{https://proceedings.mlr.press/v139/radford21a.html}{ICML, 2021.}
+\bibitem{coop} Zhou K, Yang J, Loy C C, Liu Z. Learning to Prompt for Vision-Language Models. \href{https://doi.org/10.1007/s11263-022-01653-1}{International Journal of Computer Vision, 2022, 130: 2337--2348.}
+\bibitem{cocoop} Zhou K, Yang J, Loy C C, Liu Z. Conditional Prompt Learning for Vision-Language Models. \href{https://openaccess.thecvf.com/content/CVPR2022/html/Zhou_Conditional_Prompt_Learning_for_Vision-Language_Models_CVPR_2022_paper.html}{CVPR, 2022.}
+\bibitem{imagenetc} Hendrycks D, Dietterich T. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations. \href{https://arxiv.org/abs/1903.12261}{ICLR, 2019.}
+\bibitem{fang} Fang A, et al. Data Determines Distributional Robustness in Contrastive Language Image Pre-training (CLIP). \href{https://proceedings.mlr.press/v162/fang22a.html}{ICML, 2022.}
+\bibitem{tu} Tu W, Deng W, Gedeon T. Toward a Holistic Evaluation of Robustness in CLIP Models. \href{https://doi.org/10.1109/TPAMI.2025.3580234}{IEEE Transactions on Pattern Analysis and Machine Intelligence, 2025, 47(9): 8280--8296.}
+\bibitem{daclip} Luo Z, et al. Controlling Vision-Language Models for Multi-Task Image Restoration. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/467e109270678b3e2b3c2e7fa6b3d575-Abstract-Conference.html}{ICLR, 2024.}
+\bibitem{batclip} Maharana S K, et al. BATCLIP: Bimodal Online Test-Time Adaptation for CLIP. \href{https://openaccess.thecvf.com/content/ICCV2025/html/Maharana_BATCLIP_Bimodal_Online_Test-Time_Adaptation_for_CLIP_ICCV_2025_paper.html}{ICCV, 2025.}
+\bibitem{dtd} Cimpoi M, et al. Describing Textures in the Wild. \href{https://doi.org/10.1109/CVPR.2014.461}{CVPR, 2014.}
+\bibitem{flowers} Nilsback M-E, Zisserman A. Automated Flower Classification over a Large Number of Classes. \href{https://doi.org/10.1109/ICVGIP.2008.47}{ICVGIP, 2008.}
+\bibitem{maple} Khattak M U, et al. MaPLe: Multi-Modal Prompt Learning. \href{https://openaccess.thecvf.com/content/CVPR2023/html/Khattak_MaPLe_Multi-Modal_Prompt_Learning_CVPR_2023_paper.html}{CVPR, 2023.}
+\bibitem{tcpt} Sharifdeen A, et al. Towards Calibrating Prompt Tuning of Vision-Language Models. \href{https://openaccess.thecvf.com/content/CVPR2026/papers/Sharifdeen_Towards_Calibrating_Prompt_Tuning_of_Vision-_Language_Models_CVPR_2026_paper.pdf}{CVPR, 2026.}
+\bibitem{promptsrc} Khattak M U, et al. Self-regulating Prompts: Foundational Model Adaptation Without Forgetting. \href{https://openaccess.thecvf.com/content/ICCV2023/html/Khattak_Self-regulating_Prompts_Foundational_Model_Adaptation_Without_Forgetting_ICCV_2023_paper.html}{ICCV, 2023.}
+\bibitem{bilateral} Tomasi C, Manduchi R. Bilateral Filtering for Gray and Color Images. \href{https://doi.org/10.1109/ICCV.1998.710815}{ICCV, 1998.}
+\bibitem{dip} Gonzalez R C, Woods R E. Digital Image Processing. 4th ed. \href{https://www.pearson.com/en-us/subject-catalog/p/digital-image-processing/P200000003224}{Pearson, 2018.}
+\bibitem{clahe} Zuiderveld K. Contrast Limited Adaptive Histogram Equalization. \href{https://doi.org/10.1016/B978-0-12-336156-1.50061-6}{Graphics Gems IV, Academic Press, 1994: 474--485.}
+\bibitem{ssim} Wang Z, Bovik A C, Sheikh H R, Simoncelli E P. Image Quality Assessment: From Error Visibility to Structural Similarity. \href{https://doi.org/10.1109/TIP.2003.819861}{IEEE Transactions on Image Processing, 2004, 13(4): 600--612.}
+\bibitem{calibration} Guo C, et al. On Calibration of Modern Neural Networks. \href{https://proceedings.mlr.press/v70/guo17a.html}{ICML, 2017.}
+\bibitem{ovadia} Ovadia Y, et al. Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty under Dataset Shift. \href{https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html}{NeurIPS, 2019.}
+\bibitem{minderer} Minderer M, et al. Revisiting the Calibration of Modern Neural Networks. \href{https://arxiv.org/abs/2106.07998}{NeurIPS, 2021.}
+\end{thebibliography}
+\endgroup
+
+\end{document}
